@@ -1,0 +1,85 @@
+/* Presentation mode. The stage is a fixed 1920x1080 canvas scaled to the screen by present.js.
+   Positions and sizes of the frame come from the owner's Canva deck. */
+html.pm-on { overflow: hidden; }
+html.pm-on body > :not(.pm):not(dialog) { display: none; }
+
+.pm-lock { border: 0; padding: 36px; width: min(400px, 92vw); background: var(--tile); color: var(--text); border-top: 10px solid var(--logo); }
+.pm-lock::backdrop { background: color-mix(in srgb, var(--bg) 88%, transparent); }
+.pm-lock h2 { margin: 0 0 20px; font: 700 30px/1 var(--head); letter-spacing: -.02em; }
+.pm-lock input { width: 100%; padding: 13px 14px; font: 600 17px var(--body); border: 2px solid var(--line); border-radius: 0; background: #fff; color: var(--text); }
+.pm-lock input:focus { outline: 0; border-color: var(--logo); }
+.pm-err { min-height: 22px; margin: 8px 0 10px; color: #b3261e; font-size: 15px; font-weight: 600; }
+.pm-lock-btns { display: flex; justify-content: flex-end; gap: 4px; }
+.pm-lock button { font: 700 15px var(--body); padding: 12px 28px; border: 0; background: var(--soft); color: var(--text); cursor: pointer; border-radius: 8px; }
+.pm-lock .pm-go { background: var(--logo); color: #fff; }
+.pm-lock button:disabled { opacity: .5; cursor: wait; }
+
+.pm { position: fixed; inset: 0; z-index: 100; background: #fff; overflow: hidden; }
+.pm-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: #fff; color: #291b25; overflow: hidden; font-family: var(--body); }
+.pm-loading { margin: 500px 0 0; text-align: center; font: 700 44px var(--head); color: var(--muted); }
+.pm-blank .pm-stage { visibility: hidden; }
+
+.pm-slide { position: absolute; inset: 0; display: none; }
+.pm-slide.on { display: block; animation: pm-in .3s ease; }
+@keyframes pm-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pm-slide.on { animation: none; } }
+.pm-el { position: absolute; margin: 0; }
+
+/* frame: two slanted bands top left, one along the bottom */
+.pm-ch { position: absolute; inset: 0; }
+.pm-ch-light { background: #ffad57; clip-path: polygon(0 0, 1145.9px 0, 1101.9px 44px, 0 44px); }
+.pm-ch-dark { background: #e17400; clip-path: polygon(0 0, 948.4px 0, 860.3px 88.1px, 0 88.1px); }
+.pm-short .pm-ch-dark { clip-path: polygon(0 0, 920.1px 0, 860.3px 59.8px, 0 59.8px); }
+.pm-ch-band { background: #e17400; clip-path: polygon(581.9px 1037.5px, 1920px 1037.5px, 1920px 1080px, 500.9px 1080px); }
+.pm-label { position: absolute; left: 16.8px; top: 4.7px; margin: 0; color: #fcfcfd; font: 800 53.3px/74px var(--body); white-space: nowrap; }
+.pm-label.long { top: 11px; font-size: 40px; line-height: 56px; }
+.pm-count { position: absolute; left: 1790px; top: 969px; width: 60px; margin: 0; text-align: center; font: 400 26.7px/37px var(--body); }
+.pm-clock { position: absolute; right: 150px; bottom: 60px; font: 600 26px var(--body); color: var(--muted); }
+
+.pm-h, .pm-head { font-family: var(--head); font-weight: 700; color: #000; }
+.pm-h { text-align: center; line-height: 1.12; letter-spacing: -.03em; white-space: nowrap; }
+h1.pm-head { line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+.pm-t { white-space: pre-wrap; }
+.pm-t.pm-b { font-weight: 700; }
+.pm-t.pm-head { letter-spacing: 0; white-space: nowrap; }
+
+.pm-frame { overflow: hidden; }
+.pm-frame img, .pm-frame video { position: absolute; max-width: none; display: block; object-fit: cover; }
+.pm-zoom { cursor: zoom-in; }
+.pm-frame.big { left: 0 !important; top: 0 !important; width: 1920px !important; height: 1080px !important; z-index: 9; background: #fff; cursor: zoom-out; }
+.pm-frame.big img, .pm-frame.big video { left: 40px !important; top: 40px !important; width: 1840px !important; height: 1000px !important; object-fit: contain; transform: none !important; }
+
+/* website text inside a Canva text box */
+.pm-region { --k: 1; overflow: hidden; font-size: calc(29.3px * var(--k)); line-height: 1.4; letter-spacing: .06em; }
+.pm-region p { margin: 0 0 .45em; text-indent: 2.4em; }
+.pm-region p:last-child { margin-bottom: 0; }
+.pm-region b { font-weight: 700; }
+.pm-facts { font-size: calc(26.7px * var(--k)); line-height: 1.5; letter-spacing: 0; }
+.pm-facts p { text-indent: 0; margin-bottom: .9em; }
+.pm-facts ul { margin: -.8em 0 .9em; padding-left: 1.7em; }
+
+/* collage for pages the Canva deck has no slide for */
+.pm-wall { position: absolute; }
+.pm-fig { position: absolute; margin: 0; }
+.pm-fig img, .pm-fig video { display: block; width: 100%; object-fit: cover; background: #fff; }
+.pm-fig img { box-shadow: 0 0 0 1px #e2dfda; }
+.pm-fig figcaption { height: 44px; margin: 0; padding-top: 6px; font: 400 21.3px/1.2 var(--body); letter-spacing: .04em; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pm-fig.big { position: fixed; left: 0 !important; top: 0 !important; width: 1920px !important; height: 1080px; z-index: 9; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: zoom-out; }
+.pm-fig.big img, .pm-fig.big video { width: auto; height: auto !important; max-width: 1840px; max-height: 940px; object-fit: contain; }
+.pm-fig.big figcaption { height: auto; font-size: 28px; overflow: visible; }
+
+.pm-ctl { position: absolute; right: 12px; top: 12px; opacity: 0; transition: opacity .2s; }
+.pm:hover .pm-ctl, .pm-ctl:focus-within { opacity: 1; }
+.pm-ctl button { width: 42px; height: 42px; border: 0; background: var(--logo); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.pm-over { position: absolute; inset: 0; z-index: 10; display: none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; align-content: start; padding: 70px 32px 32px; background: rgb(255 255 255 / .97); overflow: auto; }
+.pm-over.on { display: grid; }
+.pm-over button { display: flex; gap: 14px; align-items: baseline; text-align: left; padding: 16px 18px; border: 0; background: var(--soft); color: var(--text); font: 700 17px/1.2 var(--head); cursor: pointer; }
+.pm-over button b { color: var(--logo); }
+.pm-over button:hover { background: var(--logo); color: #fff; }
+.pm-over button:hover b { color: #fff; }
+
+/* a one-line Canva label never wraps, even where the web font runs wider than Canva's */
+.pm-t.pm-one { white-space: pre; display: flex; }
+.pm-t.pm-center { justify-content: center; }
+.pm-plain p { text-indent: 0; }
+.pm-label.xlong { top: 16px; font-size: 32px; line-height: 46px; }

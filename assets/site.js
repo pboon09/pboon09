@@ -120,3 +120,166 @@ if (tocLinks.length) {
 
 const flip = document.querySelector('.photo-flip');
 if (flip) flip.addEventListener('click', () => flip.setAttribute('aria-pressed', flip.getAttribute('aria-pressed') !== 'true'));
+
+const assets = new URL('.', document.currentScript.src).href;
+const pbtn = document.createElement('button');
+pbtn.type = 'button';
+pbtn.className = 'present-btn';
+pbtn.title = 'Presentation mode';
+pbtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="m10.5 7.5 4 2.5-4 2.5z" fill="currentColor"/></svg>Present';
+// The Present button is switched off for now; remove the two slashes on the next line to bring it back.
+// if (document.getElementById('about')) header.querySelector('.wrap').append(pbtn);
+let pmLoad = null;
+pbtn.addEventListener('click', () => {
+  pmLoad = pmLoad || Promise.all(['link', 'script'].map((tag) => new Promise((ok, fail) => {
+    const n = document.createElement(tag);
+    if (tag === 'link') { n.rel = 'stylesheet'; n.href = assets + 'present.css?v=r6'; } else n.src = assets + 'present.js?v=r7';
+    n.onload = ok; n.onerror = fail;
+    document.head.append(n);
+  })));
+  pmLoad.then(() => window.pmStart());
+});
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const noHover = matchMedia('(hover: none)').matches;
+
+// the reel row is doubled so the loop has no seam; the clips autoplay muted, and the browser pauses the ones off screen
+const track = document.querySelector('.reel-track');
+if (track && !still) [...track.children].forEach((a) => { const c = a.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); track.append(c); });
+if (track && still) track.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+
+if (!still) document.querySelectorAll('.proj[data-video]').forEach((card) => {
+  const thumb = card.querySelector('.thumb');
+  let v = null;
+  const play = () => {
+    if (!v) { v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, src: card.dataset.video }); thumb.append(v); }
+    v.play().then(() => v.classList.add('on')).catch(() => {});
+  };
+  const stop = () => { if (v) { v.classList.remove('on'); v.pause(); } };
+  // touch screens have no hover, so the clip plays while the card is on screen
+  if (noHover)
+    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.6 }).observe(card);
+  else { card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', stop); card.addEventListener('focus', play); card.addEventListener('blur', stop); }
+});
+
+// Process: the step titles become a list, and one step shows at a time
+document.querySelectorAll('ol.process').forEach((ol) => {
+  const steps = [...ol.children];
+  if (steps.length < 2) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'stepper';
+  const navEl = document.createElement('div');
+  navEl.className = 'step-nav';
+  ol.before(wrap);
+  wrap.append(navEl, ol);
+  const btns = steps.map((li, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<b>${String(k + 1).padStart(2, '0')}</b><span></span>`;
+    b.lastChild.textContent = li.querySelector('h3').textContent;
+    // hidden steps do not advance a CSS counter, so each step carries its own number
+    li.dataset.n = String(k + 1).padStart(2, '0');
+    b.addEventListener('click', () => show(k));
+    navEl.append(b);
+    return b;
+  });
+  const show = (k) => steps.forEach((li, j) => { li.classList.toggle('on', j === k); btns[j].classList.toggle('on', j === k); });
+  show(0);
+});
+
+// Results: each h3 of a long section becomes a tab
+document.querySelectorAll('.d-sec').forEach((sec) => {
+  const heads = [...sec.children].filter((c) => c.tagName === 'H3');
+  if (heads.length < 2) return;
+  const bar = document.createElement('div');
+  bar.className = 'tabs';
+  heads[0].before(bar);
+  const panels = heads.map((h) => {
+    const p = document.createElement('div');
+    p.className = 'tab-panel';
+    let n = h.nextSibling;
+    h.before(p);
+    p.append(h);
+    while (n && !(n.nodeType === 1 && n.tagName === 'H3')) { const next = n.nextSibling; p.append(n); n = next; }
+    return p;
+  });
+  const btns = heads.map((h, k) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = h.textContent;
+    b.addEventListener('click', () => show(k));
+    bar.append(b);
+    h.hidden = true;
+    return b;
+  });
+  bar.style.setProperty('--cols', heads.length <= 5 ? heads.length : Math.ceil(heads.length / Math.ceil(heads.length / 4)));
+  const show = (k) => panels.forEach((p, j) => { p.classList.toggle('on', j === k); btns[j].classList.toggle('on', j === k); });
+  show(0);
+});
+
+// the page lands on its anchor at once; smooth scrolling starts only after that
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 300));
+
+// the back button rides in the sticky section bar, and returns to the exact place the visitor came from
+const back = document.querySelector('.band .back');
+const tocEl = document.querySelector('.toc');
+if (back && tocEl) {
+  // an arrow and the name of the page it returns to
+  back.innerHTML = '<span class="back-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
+  back.lastChild.textContent = /index\.html/.test(back.getAttribute('href')) ? 'Home' : 'OTTO';
+  tocEl.prepend(back);
+  back.addEventListener('click', (e) => {
+    const from = document.referrer.split('#')[0].replace(/index\.html$/, '');
+    if (from && from === back.href.split('#')[0].replace(/index\.html$/, '') && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+  // keep the current section's tab in view when the bar is wider than the screen
+  const row = tocEl.querySelector('ol');
+  addEventListener('scroll', () => {
+    const a = row.querySelector('a.active');
+    if (a && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - row.clientWidth / 3 });
+  }, { passive: true });
+}
+
+// line icons, drawn for this site on a 24 by 24 grid
+const ICON = {
+  robot: '<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M9 13h.01M15 13h.01M9 21v-3M15 21v-3M2 12v3M22 12v3"/><circle cx="12" cy="3.2" r="1.2"/>',
+  motor: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
+  chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/>',
+  sensor: '<circle cx="12" cy="12" r="1.6"/><path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 18.7a9.5 9.5 0 0 1 0-13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/>',
+  power: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+  code: '<path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.2"/>',
+  pin: '<path d="M12 21.5s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.5"/>',
+  user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+  link: '<path d="M3.5 8.5h14M14 5l3.5 3.5L14 12M20.5 15.5h-14M10 12l-3.5 3.5L10 19"/>',
+  box: '<path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.2 20.5 7M12 11.2v10"/>',
+  axes: '<path d="M12 12V3.5M12 12l7.5 4.3M12 12l-7.5 4.3M9.5 6 12 3.5 14.5 6M19.2 13.2l.3 3.1-3 .9M4.8 13.2l-.3 3.1 3 .9"/>',
+  cube: '<rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M9 9h6v6H9z"/>',
+};
+const OSS_ICON = [[/micro-ros|nucleo/i, 'chip'], [/pkg|generator/i, 'box'], [/serial/i, 'link'], [/bno|imu/i, 'axes']];
+document.querySelectorAll('.oss li').forEach((li) => {
+  const name = li.querySelector('a').textContent;
+  const span = document.createElement('span');
+  span.className = 'ico';
+  span.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[(OSS_ICON.find(([re]) => re.test(name)) || [0, 'code'])[1]]}</svg>`;
+  li.prepend(span);
+});
+
+// two lists that sit side by side keep their rows level, so the rules between items line up
+const level = () => {
+  const a = [...document.querySelectorAll('#honors .tl')], b = [...document.querySelectorAll('#leadership .tl')];
+  [...a, ...b].forEach((li) => { li.style.minHeight = ''; });
+  if (!a.length || !b.length || a[0].getBoundingClientRect().top !== b[0].getBoundingClientRect().top) return;
+  a.forEach((li, k) => { if (b[k]) { const h = Math.max(li.offsetHeight, b[k].offsetHeight) + 'px'; li.style.minHeight = h; b[k].style.minHeight = h; } });
+};
+if (document.getElementById('honors')) { addEventListener('load', level); addEventListener('resize', level); if (document.fonts) document.fonts.ready.then(level); }
+
+// a result table keeps its cells on one line; one that would then be wider than the page may wrap
+const fitTables = () => document.querySelectorAll('table.sys.data').forEach((t) => {
+  if (!t.offsetParent) return;
+  t.classList.remove('wrap');
+  if (t.scrollWidth > t.parentElement.clientWidth + 1) t.classList.add('wrap');
+});
+addEventListener('load', fitTables);
+addEventListener('resize', fitTables);
+document.addEventListener('click', (e) => { if (e.target.closest('.tabs button')) fitTables(); });
