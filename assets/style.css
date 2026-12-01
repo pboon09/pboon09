@@ -40,13 +40,13 @@ h1, h2, h3 { font-family: var(--head); font-weight: 700; margin: 0; }
 header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
 header.top .wrap { display: flex; align-items: center; gap: 20px; height: var(--nav-h); }
 header.top .brand img { height: 26px; display: block; }
-nav { display: flex; gap: 2px; margin-left: auto; }
-nav a {
+header.top nav { display: flex; gap: 2px; margin-left: auto; }
+header.top nav a {
   color: var(--text); font: 600 16px var(--body);
   padding: 8px 10px; transition: color .15s;
 }
-nav a:hover { color: var(--logo); text-decoration: none; }
-nav a.active { color: var(--logo); }
+header.top nav a:hover { color: var(--logo); text-decoration: none; }
+header.top nav a.active { color: var(--logo); }
 .present-btn {
   display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border: 0; cursor: pointer;
   background: var(--logo); color: #fff; font: 700 16px var(--body);
@@ -374,9 +374,9 @@ img.zoom { cursor: zoom-in; }
 @media (max-width: 1120px) {
   .menu-btn { display: block; order: 2; }
   .present-btn { margin-left: auto; }
-  nav { position: absolute; top: var(--nav-h); left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: 4px var(--pad) 16px; background: var(--bg); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
-  .open nav { transform: none; opacity: 1; visibility: visible; }
-  nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  header.top nav { position: absolute; top: var(--nav-h); left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: 4px var(--pad) 16px; background: var(--bg); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
+  header.top.open nav { transform: none; opacity: 1; visibility: visible; }
+  header.top nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 860px) {
   .edu { grid-template-columns: 90px minmax(0, 1fr); }
@@ -403,4 +403,57 @@ img.zoom { cursor: zoom-in; }
   .sys.data { display: block; overflow-x: auto; table-layout: auto; }
   .band-row { flex-direction: column; gap: 14px; }
   .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- phone type scale: 14 for labels, 16 for text, 19 for item titles, 21 for section banners ---------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; line-height: 1.65; }
+  .hero h1 { font-size: 11.6vw; }
+  .hero .lead { font-size: 21px; }
+  .role, .btns a, .present-btn, .back, .toc ol a, .tabs button, .status, .ic.ieee,
+  .authors, .edu .years, .proj .affil, .proj .date, .proj p, .tl .when, .d-affil, .d-date, footer { font-size: 14px; }
+  .sec-head h2, .d-sec > h2 { font-size: 21px; }
+  .edu h3, .pub h3, .proj h3, .d-sec .proj h3, .tl h3, .oss a, .d-sec > h3, .step h3, .edu .extra { font-size: 19px; }
+  .edu .extra { white-space: normal; }
+  .venue { font-size: 30px; }
+  .band h1 { font-size: 30px; line-height: 1.05; }
+  .d-lead { font-size: 17px; }
+  .sys.data, .sys.data th { font-size: 14px; }
+  .sys.data th, .sys.data td { padding: 9px 10px; }
+  table.sys:not(.data) th { width: 34%; padding-right: 12px; }
+  .step-nav button, .step-nav button b { font-size: 16px; }
+  .stepper .step p, .stepper .step li { font-size: 16px; }
+  .stepper .step::before { font-size: 44px; }
+  .stepper .step h3, .tab-panel > h3 { font-size: 21px; }
+  figcaption, .cap { font-size: 14px; }
+  .reel span { font-size: 12px; }
+  .katex { font-size: 1.05em; }
+  .toc { gap: 10px; }
+  .toc ol { padding-left: 10px; }
+  .toc ol a { padding: 6px 12px; }
+  /* the teaching page sets its own sizes inline; on a phone it follows the same scale */
+  main .d-sec.lb h2 { font-size: 21px !important; }
+  main .d-sec.lb h3 { font-size: 17px !important; }
+  main .d-sec.lb > .code, main .d-sec.lb .sub { font-size: 14px !important; }
+  main .d-sec p, main .d-sec li, main .d-sec.lb li { font-size: 16px !important; }
+  main .d-sec figcaption, main .d-sec .ph figcaption { font-size: 14px !important; }
+}
+@media (max-width: 640px) {
+  /* a specification table never pushes the page wider than the phone */
+  table.sys { max-width: 100%; }
+  table.sys:not(.data) { display: block; overflow-x: auto; }
+  table.sys:not(.data) td { overflow-wrap: anywhere; }
+}
+@media (max-width: 1120px) {
+  /* with no Present button beside it, the menu button still sits at the right edge */
+  .menu-btn { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  html { overflow-x: clip; }
+}
+@media (hover: none) {
+  /* a tap must not leave a card or tile looking hovered */
+  .proj:hover .thumb::after, .reel a:hover::after { border-width: 0; }
+  .proj:hover .thumb img { transform: none; }
+  .proj:hover h3 { color: inherit; }
 }

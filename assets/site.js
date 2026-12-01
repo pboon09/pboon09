@@ -156,10 +156,12 @@ if (!still) document.querySelectorAll('.proj[data-video]').forEach((card) => {
     v.play().then(() => v.classList.add('on')).catch(() => {});
   };
   const stop = () => { if (v) { v.classList.remove('on'); v.pause(); } };
-  // touch screens have no hover, so the clip plays while the card is on screen
-  if (noHover)
-    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.6 }).observe(card);
-  else { card.addEventListener('mouseenter', play); card.addEventListener('mouseleave', stop); card.addEventListener('focus', play); card.addEventListener('blur', stop); }
+  // a touch screen has no hover, so a card there keeps its picture and never plays by itself
+  if (noHover) return;
+  card.addEventListener('mouseenter', play);
+  card.addEventListener('mouseleave', stop);
+  card.addEventListener('focus', play);
+  card.addEventListener('blur', stop);
 });
 
 // Process: the step titles become a list, and one step shows at a time
