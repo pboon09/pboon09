@@ -92,13 +92,15 @@ header.top nav a.active { color: var(--logo); }
 /* ---------- reel: looping clips of the robots, full width ---------- */
 .reel { width: 100vw; margin-left: calc(50% - 50vw); background: var(--soft); overflow: hidden; padding: 14px 0; }
 .reel-track { display: flex; gap: 14px; width: max-content; animation: reel 60s linear infinite; }
-.reel:hover .reel-track { animation-play-state: paused; }
+/* only a real pointer pauses the row; on a touch screen a tap would leave it frozen */
+@media (hover: hover) { .reel:hover .reel-track { animation-play-state: paused; } }
 @keyframes reel { to { transform: translateX(calc(-50% - 7px)); } }
 .reel a { position: relative; display: flex; justify-content: center; height: clamp(170px, 22vw, 290px); min-width: clamp(190px, 21vw, 270px); flex: none; overflow: hidden; background: var(--tile); }
 /* --poster is written relative to this stylesheet, because the browser resolves it where it is used */
 .reel a::before { content: ""; position: absolute; inset: -24px; background: var(--poster) center / cover; filter: blur(16px); opacity: .6; }
 .reel video { position: relative; height: 100%; width: auto; max-width: none; display: block; }
-.reel span { position: absolute; left: 0; right: 0; bottom: 0; height: calc(2.5em + 14px); display: flex; align-items: center; padding: 0 12px; background: var(--logo); color: #fff; font: 700 clamp(12px, 1.25vw, 16px)/1.25 var(--body); }
+/* Safari paints a playing video above its later siblings unless they get their own layer */
+.reel span { z-index: 1; transform: translateZ(0); position: absolute; left: 0; right: 0; bottom: 0; height: calc(2.5em + 14px); display: flex; align-items: center; padding: 0 12px; background: var(--logo); color: #fff; font: 700 clamp(12px, 1.25vw, 16px)/1.25 var(--body); }
 
 .reel a::after { content: ""; position: absolute; inset: 0; border: 0 solid var(--logo); transition: border-width .15s; }
 .reel a::after { content: ""; position: absolute; inset: 0; border: 0 solid var(--logo); transition: border-width .15s; }
