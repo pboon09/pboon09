@@ -459,3 +459,20 @@ img.zoom { cursor: zoom-in; }
   .proj:hover .thumb img { transform: none; }
   .proj:hover h3 { color: inherit; }
 }
+
+/* ---------- feature: the thesis block on the main page ---------- */
+.feature { margin: 24px 0 56px; padding: clamp(20px, 4vw, 44px); background: var(--soft); text-align: center; }
+.feature .kicker { margin: 0 0 8px; color: var(--logo); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; font-size: 13px; }
+.feature h2 { margin: 0 calc(-1 * clamp(20px, 4vw, 44px)); padding: 20px; background: var(--logo); font: 800 clamp(28px, 4.4vw, 46px)/1.12 'League Spartan', sans-serif; text-wrap: balance; }
+.feature h2 a { color: #fff; text-decoration: none; }
+.feature .where { margin: 14px auto 26px; max-width: 62ch; }
+.feature video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.feature dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 56px; margin: 26px 0; }
+.feature dt { color: var(--logo); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.feature dd { margin: 4px 0 0; }
+.feature .more { display: inline-block; padding: 10px 22px; background: var(--logo); color: #fff; font-weight: 700; text-decoration: none; }
+.feature { container-type: inline-size; }
+.feature .kicker { font-size: 22px; margin-bottom: 14px; }
+.feature h2 { max-width: none; font-size: min(46px, 4.1cqi); }
+.feature dd a { color: inherit; text-decoration: underline; text-decoration-color: var(--logo); text-underline-offset: 3px; }
+@media (max-width: 640px) { .feature h2 { font-size: 24px; } }
