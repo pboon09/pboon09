@@ -275,8 +275,9 @@ table.sys:not(.data) th { width: 28%; padding-right: 20px; font-weight: 700; col
 /* a row label and a number stay on one line; site.js lets a table wrap again only if it would not fit */
 .sys.data:not(.wrap) td:first-child, .sys.data:not(.wrap) td:not(:has(br, a)) { white-space: nowrap; }
 .sys.data td b { color: #006f1a; font-weight: 800; }
-.sys.data td:has(> b:only-child) { background: #dbe7d2; }
+.sys.data td:has(> b) { background: #dbe7d2; }
 .sys.data td .fail { color: #d00000; font-weight: 800; }
+.sys.data td:has(> .fail) { background: #f6d6d2; }
 
 .sys.data th[rowspan] { vertical-align: middle; }
 .sys.data th[colspan] { text-align: center; }
