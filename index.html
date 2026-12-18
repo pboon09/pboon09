@@ -13,9 +13,9 @@
 <meta property="og:image" content="https://pboon09.github.io/pboon09/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3eee6">
-<link rel="icon" href="assets/favicon.png">
+<link rel="icon" href="assets/favicon.png?v=n9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=r24">
+<link rel="stylesheet" href="assets/style.css?v=r51">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -25,13 +25,13 @@
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav id="nav">
       <a href="#about">About</a>
-      <a href="#education">Education</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#honors">Honors</a>
-      <a href="#leadership">Leadership</a>
+      <a href="#education" data-also="honors leadership">Education</a>
       <a href="#open-source">Open Source</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -55,7 +55,20 @@
           <a target="_blank" rel="noopener" href="https://linktr.ee/pboon09" aria-label="Linktree" title="Linktree"><svg viewBox="0 0 24 24"><path d="m13.7 5.9 4-4.1 2.3 2.4-4.2 4h5.9v3.3h-5.9l4.2 4.1-2.3 2.3-5.7-5.7-5.8 5.7-2.3-2.3 4.2-4.1H2.2V8.1h5.9L3.7 4.1 6 1.8l4 4.1V0h3.7zm-3.7 10.4h3.7V24H10z"/></svg></a>
         </div>
       </div>
-      <button type="button" class="photo-flip reveal" style="--d:.15s" aria-pressed="false" aria-label="Flip the profile photo"><span class="flip-inner"><img class="photo" src="assets/photo-focus.jpg" alt="Phakin Boonchanachai"><img class="photo flip-rear" src="assets/photo.jpg" alt=""></span></button>
+      <button type="button" class="photo-flip reveal" style="--d:.15s" aria-pressed="false" aria-label="Flip the photo to see a profile summary"><span class="flip-inner"><img class="photo" src="assets/photo-focus.jpg" alt="Phakin Boonchanachai"><span class="flip-hint" aria-hidden="true">$_ click me</span><span class="photo flip-rear term"><span class="term-bar"><i></i><i></i><i></i><span>pboon09: ~</span></span><span class="term-body"><span class="t-cmd"><b>$</b> ros2 topic echo /pboon09/status</span>
+<span class="t-out"><k>role:</k> <s>robotics engineer</s>
+<k>focus:</k>
+  - <s>learning-based control</s>
+  - <s>MPC + RL, sim-to-real</s>
+  - <s>wheeled + legged robots</s>
+<k>papers:</k>
+  <k>published:</k> <s>IEEE/ASME AIM 2026</s>
+  <k>under_review:</k> <n>4</n>
+<k>projects:</k> <n>9</n>
+<k>ta_courses:</k> <n>6</n>
+<k>gpa:</k> <n>3.94</n> <c># / 4.00</c>
+<k>status:</k> <s>OPEN_TO_PHD</s>
+</span><span class="t-cmd"><b>$</b> <span class="t-cursor"></span></span></span></span></span></button>
     </div>
   </section>
   <div class="feature reveal">
@@ -82,18 +95,6 @@
       <a href="projects/ackermann-navigation.html" style="--poster:url(media/reel/ackermann.jpg?v=r10)"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/reel/ackermann.jpg?v=r10" src="assets/media/reel/ackermann.mp4?v=r10"></video><span>Autonomous Ackermann Navigation with 3D LiDAR Localization</span></a>
     </div>
   </div>
-  <section id="education">
-    <div class="sec-head reveal"><h2>Education</h2></div>
-    <div class="edu reveal">
-      <div class="edu-logo"><img src="assets/logos/kmutt.png" alt="KMUTT"></div>
-      <div>
-        <h3><a href="https://www.kmutt.ac.th" target="_blank" rel="noopener">King Mongkut's University of Technology Thonburi</a></h3>
-        <p class="degree">Bachelor of Engineering in Robotics and Automation Engineering<br>Institute of Field Robotics (FIBO)</p>
-        <p class="years">2023 – 2027 (expected)</p>
-        <p class="extra">Cumulative GPA 3.94 / 4.00<br>Petchra Pra Jom Klao Scholarship</p>
-      </div>
-    </div>
-  </section>
   <section id="publications">
     <div class="sec-head reveal"><h2>Publications</h2></div>
     <ul class="pubs">
@@ -103,6 +104,27 @@
         <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
         <p class="desc">A planning and control framework for the forward somersault of a wheeled bipedal robot. Instead of fixing the landing state in advance, the plan bounds the touchdown pitch rate and lands on the recovery controller's own equilibrium. Stance and flight are optimized together on the full-order dynamics, and an NMPC tracks the plan during stance.</p>
         <div class="icon-links"><a class="ic" href="projects/otto-somersault.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+      </div></li>
+      <li class="pub reveal"><div class="venue">2027</div><div>
+        <h3><a href="projects/otto-rl.html">Region-of-Attraction Reward and Learned Handover for Stand-Up of Wheeled Bipedal Robots</a></h3>
+        <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, K. Thamrongaphichartkul</p>
+        <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
+        <p class="desc">A learned stand-up for a wheeled bipedal robot that takes its training goal and shaping reward from the region of attraction of the torque-limited LQR balance controller. A handover network recognizes states the balance controller can already catch, so it takes over sooner. On hardware, the stand-up succeeded in every trial from the front, the back and kneeling.</p>
+        <div class="icon-links"><a class="ic" href="projects/otto-rl.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+      </div></li>
+      <li class="pub reveal"><div class="venue">2027</div><div>
+        <h3><a href="projects/otto-baseline.html">Event-Triggered Jumping for Wheeled Bipedal Robots from Proprioceptive Phase Detection</a></h3>
+        <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, K. Thamrongaphichartkul</p>
+        <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
+        <p class="desc">A jump for a wheeled bipedal robot in which every phase after the crouch starts on a measured event, detected from the onboard joint encoders, wheel speeds and IMU alone. Each detector is read only in the phase where its signal is valid. While driving, the event-triggered jump regained balance in all five trials, where a planned-clock baseline fell in all five.</p>
+        <div class="icon-links"><a class="ic" href="projects/otto-baseline.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+      </div></li>
+      <li class="pub reveal"><div class="venue">2027</div><div>
+        <h3><a href="projects/otto-rl.html">Learned Kneeling for Safe Shutdown of Wheeled Bipedal Robots</a></h3>
+        <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, K. Thamrongaphichartkul</p>
+        <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
+        <p class="desc">A reinforcement learning policy, trained with PPO in simulation, that lowers a balancing wheeled bipedal robot onto its folded knees and then releases all torque. On the robot, all 20 kneels from standing reached the knee limit and cut the torque, with body tilt peaking near 15°.</p>
+        <div class="icon-links"><a class="ic" href="projects/otto-rl.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
       </div></li>
       <li class="pub reveal"><div class="venue">2026</div><div>
         <h3><a href="projects/whole-body-compliance.html">Whole Body Compliance Control for Mobile Manipulators</a></h3>
@@ -175,13 +197,101 @@
   </section>
   <section id="experience">
     <div class="sec-head reveal"><h2>Experience</h2></div>
-    <ul class="timeline">
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/hac.png" alt="HAC"></span><div><div class="when">June 2026 – Present</div><h3><a href="https://fibo.kmutt.ac.th/hospital-automation-research-center-hac-fibo/" target="_blank" rel="noopener">Hospital Automation Research Center (HAC), Institute of Field Robotics (FIBO), King Mongkut's University of Technology Thonburi</a></h3><p class="what">Research Member</p><p class="sub">A FIBO research center that develops robotics and automation for hospitals and healthcare.</p></div></li>
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibo.png" alt="FIBO"></span><div><div class="when">August 2024 – Present</div><h3><a href="https://fibo.kmutt.ac.th" target="_blank" rel="noopener">Institute of Field Robotics (FIBO), King Mongkut's University of Technology Thonburi</a></h3><p class="what"><a class="work" href="projects/teaching.html">Teaching Assistant</a></p><p class="sub">Supports lectures and laboratory sessions across six courses, designs lab exercises, and mentors student teams.</p></div></li>
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/astar.png" alt="A*STAR ARTC"></span><div><div class="when">December 2025 – March 2026</div><h3><a href="https://www.a-star.edu.sg/artc" target="_blank" rel="noopener">A*STAR Advanced Remanufacturing and Technology Centre (ARTC), Singapore</a></h3><p class="what"><a class="work" href="projects/whole-body-compliance.html">Research Intern, Singapore International Pre-Graduate Award (SIPGA)</a></p><p class="sub">Developed a whole-body compliance controller for mobile manipulators, published at IEEE/ASME AIM 2026.</p></div></li>
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibo.png" alt="FIBO"></span><div><div class="when">August 2024 – November 2025</div><h3><a href="https://fibo.kmutt.ac.th" target="_blank" rel="noopener">Institute of Field Robotics (FIBO), King Mongkut's University of Technology Thonburi</a></h3><p class="what"><a class="work" href="projects/solar-panel-robot.html">Research Assistant</a></p><p class="sub">Developed navigation and docking for solar panel cleaning and transport robots at Sirindhorn Dam for the Electricity Generating Authority of Thailand (EGAT).</p></div></li>
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/gensurv.png" alt="Gensurv Robotics"></span><div><div class="when">June 2025 – July 2025</div><h3><a href="https://www.gensurv.com" target="_blank" rel="noopener">Gensurv Robotics, Bangkok, Thailand</a></h3><p class="what"><a class="work" href="projects/rtk-gnss-car.html">Robotics Software Engineer Intern</a></p><p class="sub">Built RTK-GNSS navigation with Lanelet2 HD maps for a 1/5-scale car, reaching localization below 2 cm.</p></div></li>
-    </ul>
+    <nav class="exp-nav reveal" aria-label="Parts of Experience"><a href="#teaching"><b>01</b><span>Teaching Assistant</span></a><a href="#research"><b>02</b><span>Research Assistant</span></a><a href="#internships"><b>03</b><span>Internships</span></a></nav>
+    <div class="exp-part" id="teaching">
+      <h3 class="part-head reveal"><b>01</b>Teaching Assistant</h3>
+      <a class="sec-intro teach-card reveal" href="projects/teaching.html">
+        <span class="teach-text">
+          <span class="affil"><img src="assets/logos/fibo.png" alt="">Institute of Field Robotics (FIBO), KMUTT</span>
+          <span class="teach-line"><span class="when">August 2024 – Present</span> · Supports lectures and labs across courses, designs lab exercises and mentors student teams.</span>
+        </span>
+        <span class="teach-btn">Open the teaching page<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="courses">
+        <a class="proj course reveal" style="--d:0.00s" href="projects/teaching.html#fra114">
+          <div class="thumb"><img src="assets/media/cards/fra114.svg?v=a2" alt="" loading="lazy"></div>
+          <div class="code">FRA114</div>
+          <h3>General Physics for Robotics and Automation Engineering</h3>
+          <p>Tutoring, exam review sessions and quiz design.</p>
+        </a>
+        <a class="proj course reveal" style="--d:0.06s" href="projects/teaching.html#fra163">
+          <div class="thumb"><img src="assets/media/teaching/dropper-test.jpg?v=hd" alt="" loading="lazy"></div>
+          <div class="code">FRA163</div>
+          <h3>Science in Motion Project and Scientific Process</h3>
+          <p>Designed the Ball Dropper PCB and mentored student project teams.</p>
+        </a>
+        <a class="proj course reveal" style="--d:0.12s" href="projects/teaching.html#fra271">
+          <div class="thumb"><img src="assets/media/teaching/s-motor.jpg?v=hd" alt="" loading="lazy"></div>
+          <div class="code">FRA271</div>
+          <h3>Robotics Modeling and Experimentation</h3>
+          <p>Co-designed sensor and DC/BLDC motor labs in MATLAB and Simulink.</p>
+        </a>
+        <a class="proj course reveal" style="--d:0.00s" href="projects/teaching.html#fra233">
+          <div class="thumb"><img src="assets/media/teaching/c-pendulum.jpg?v=hd" alt="" loading="lazy"></div>
+          <div class="code">FRA233</div>
+          <h3>Control Engineering for Robotics</h3>
+          <p>Designed the Kalman filter labs and built STM32 lab hardware and software.</p>
+        </a>
+        <a class="proj course reveal" style="--d:0.06s" href="projects/teaching.html#fra371">
+          <div class="thumb"><img src="assets/media/teaching/helper-side.jpg?v=hd" alt="" loading="lazy"></div>
+          <div class="code">FRA371</div>
+          <h3>Kinematics of Robot Serial Manipulator</h3>
+          <p>Designed the forward kinematics lab with Modified DH parameters.</p>
+        </a>
+        <a class="proj course reveal" style="--d:0.12s" href="projects/teaching.html#fra502">
+          <div class="thumb"><img src="assets/media/teaching/r-gazebo.jpg?v=hd" alt="" loading="lazy"></div>
+          <div class="code">FRA502</div>
+          <h3>Advanced Robotic Control and Simulation with ROS 2</h3>
+          <p>Taught pole placement, LQR and MPC with ROS 2, and released open-source tools.</p>
+        </a>
+      </div>
+    </div>
+    <div class="exp-part" id="research">
+      <h3 class="part-head reveal"><b>02</b>Research Assistant</h3>
+      <div class="grid">
+        <a class="proj reveal" style="--d:0.00s" href="projects/solar-panel-robot.html" data-video="assets/media/cards/solar.mp4?v=r10">
+          <div class="thumb"><img src="assets/media/solar-panel-robot/transport-test-kit.jpg" alt="Transport robot test kit for the solar panel robots" loading="lazy"></div>
+          <div class="affil"><img src="assets/logos/fibo.png" alt="">Institute of Field Robotics (FIBO), KMUTT</div>
+          <div class="date">August 2024 – November 2025</div>
+          <h3>Research Assistant, Solar Panel Robots</h3><p>Navigation and docking for solar panel robots (EGAT).</p>
+        </a>
+        <a class="proj reveal" style="--d:0.08s" href="https://fibo.kmutt.ac.th/hospital-automation-research-center-hac-fibo/" target="_blank" rel="noopener">
+          <div class="thumb logo"><img src="assets/logos/hac.png" alt="Hospital Automation Research Center (HAC)" loading="lazy"></div>
+          <div class="affil"><img src="assets/logos/fibo.png" alt="">Hospital Automation Research Center (HAC), FIBO</div>
+          <div class="date">June 2026 – Present</div>
+          <h3>Research Member</h3><p>Robotics and automation for hospitals.</p>
+        </a>
+      </div>
+    </div>
+    <div class="exp-part" id="internships">
+      <h3 class="part-head reveal"><b>03</b>Internships</h3>
+      <div class="grid">
+        <a class="proj reveal" style="--d:0.00s" href="projects/whole-body-compliance.html" data-video="assets/media/cards/wbc.mp4?v=r10">
+          <div class="thumb diagram"><img src="assets/media/whole-body-compliance/control-framework.png" alt="Control framework of the whole-body compliance controller" loading="lazy"></div>
+          <div class="affil"><img src="assets/logos/astar.png" alt="">A*STAR ARTC, Singapore</div>
+          <div class="date">December 2025 – March 2026</div>
+          <h3>Research Intern, Singapore International Pre-Graduate Award (SIPGA)</h3><p>Whole-body compliance control for mobile manipulators.</p>
+        </a>
+        <a class="proj reveal" style="--d:0.08s" href="projects/rtk-gnss-car.html" data-video="assets/media/cards/rtk.mp4?v=r10">
+          <div class="thumb"><img src="assets/media/rtk-gnss-car/flipbot.jpg" alt="The 1/5-scale autonomous car used for RTK-GNSS navigation" loading="lazy"></div>
+          <div class="affil"><img src="assets/logos/gensurv.png" alt="">Gensurv Robotics, Bangkok, Thailand</div>
+          <div class="date">June 2025 – July 2025</div>
+          <h3>Robotics Software Engineer Intern</h3><p>RTK-GNSS navigation with 2 cm localization.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="education">
+    <div class="sec-head reveal"><h2>Education</h2></div>
+    <div class="edu reveal">
+      <div class="edu-logo"><img src="assets/logos/kmutt.png" alt="KMUTT"></div>
+      <div>
+        <h3><a href="https://www.kmutt.ac.th" target="_blank" rel="noopener">King Mongkut's University of Technology Thonburi</a></h3>
+        <p class="degree">Bachelor of Engineering in Robotics and Automation Engineering<br>Institute of Field Robotics (FIBO)</p>
+        <p class="years">2023 – 2027 (expected)</p>
+        <p class="extra">Cumulative GPA 3.94 / 4.00<br>Petchra Pra Jom Klao Scholarship</p>
+      </div>
+    </div>
   </section>
   <section id="honors">
     <div class="sec-head reveal"><h2>Honors &amp; Awards</h2></div>
@@ -199,16 +309,68 @@
   </section>
   <section id="open-source">
     <div class="sec-head reveal"><h2>Open Source</h2></div>
-    <ul class="oss reveal">
-      <li><a href="https://github.com/pboon09/Micro-ROS-with-Nucleo-board" target="_blank" rel="noopener">Micro-ROS-with-Nucleo-board</a><br><span>Generates a ready-to-flash micro-ROS STM32CubeIDE project that runs on FreeRTOS.</span></li>
-      <li><a href="https://github.com/pboon09/ROS2_pkg_generator" target="_blank" rel="noopener">ROS2_pkg_generator</a><br><span>Generates a ROS 2 package from a template, either combined C++ and Python or interface-only.</span></li>
-      <li><a href="https://github.com/pboon09/SerialFrame" target="_blank" rel="noopener">SerialFrame</a><br><span>A C library that sends binary UART frames between STM32 and MATLAB/Simulink.</span></li>
-      <li><a href="https://github.com/pboon09/BNO055_uros" target="_blank" rel="noopener">BNO055_uros</a><br><span>STM32 drivers for the BNO055 IMU that handle calibration, micro-ROS publishing, and ROS 2 processing over DMA I2C at 100 Hz.</span></li>
-    </ul>
+        <div class="oss-groups">
+      <div class="oss-group reveal">
+        <h3 class="oss-cat"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Embedded &amp; STM32</h3>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/Micro-ROS-with-Nucleo-board" target="_blank" rel="noopener">Micro-ROS-with-Nucleo-board</a><span class="oss-desc">Ready-to-flash micro-ROS template for the Nucleo-G474RE on FreeRTOS</span><span class="oss-lang" style="--c:#555555">C</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/SerialFrame" target="_blank" rel="noopener">SerialFrame</a><span class="oss-desc">Binary UART frames between STM32 and MATLAB/Simulink, both directions</span><span class="oss-lang" style="--c:#555555">C</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/BNO055_uros" target="_blank" rel="noopener">BNO055_uros</a><span class="oss-desc">BNO055 IMU calibration and micro-ROS publishing over DMA I2C at 100 Hz</span><span class="oss-lang" style="--c:#555555">C</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/stm32-toolkit" target="_blank" rel="noopener">stm32-toolkit</a><span class="oss-desc">STM32 tools and guides: micro-ROS, serial framing, .bin export, CubeMonitor</span><span class="oss-lang" style="--c:var(--logo)">Guide</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+      </div>
+      <div class="oss-group reveal">
+        <h3 class="oss-cat"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.4 3.4M7 17l3.4-3.4M13.6 10.6 17 7M13.6 13.4 17 17"/></svg></span>ROS 2</h3>
+        <div class="oss-row oss-two"><span class="oss-name">ros2_diagrammer</span><span class="oss-desc">Web whiteboard for drawing a ROS 2 system with real message types</span><span class="oss-lang" style="--c:#3178c6">TypeScript</span><span class="oss-btns"><a href="https://github.com/pboon09/ros2_diagrammer" target="_blank" rel="noopener">Code</a><a class="app" href="https://pboon09.github.io/ros2_diagrammer/" target="_blank" rel="noopener">Live app</a></span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/ROS2_pkg_generator" target="_blank" rel="noopener">ROS2_pkg_generator</a><span class="oss-desc">Generates a ROS 2 package from a template (fork)</span><span class="oss-lang" style="--c:#da3434">CMake</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/hwt101ct_tilt_angle_sensor" target="_blank" rel="noopener">hwt101ct_tilt_angle_sensor</a><span class="oss-desc">ROS 2 node publishing yaw IMU messages, with sensor config tools</span><span class="oss-lang" style="--c:#3572a5">Python</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/dfrobot_wt61pc_serial_imu" target="_blank" rel="noopener">dfrobot_wt61pc_serial_imu</a><span class="oss-desc">ROS 2 IMU driver with bias calibration, gravity compensation, covariance</span><span class="oss-lang" style="--c:#3572a5">Python</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/ARCS2_cheat_sheet_ws" target="_blank" rel="noopener">ARCS2_cheat_sheet_ws</a><span class="oss-desc">ROS 2 CLI and Ubuntu cheat sheet, from workspaces to bags</span><span class="oss-lang" style="--c:var(--logo)">Guide</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+      </div>
+      <div class="oss-group reveal">
+        <h3 class="oss-cat"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="17" r="2"/><path d="M7.5 12.5a6.5 6.5 0 0 1 9 0M4.5 9.2a11 11 0 0 1 15 0"/></svg></span>Sensor Setup Guides</h3>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/Livox-MID-360-LiDAR-Setup" target="_blank" rel="noopener">Livox-MID-360-LiDAR-Setup</a><span class="oss-desc">Installing and configuring the Livox MID-360 LiDAR with ROS 2</span><span class="oss-lang" style="--c:var(--logo)">Guide</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/Intel-RealSense-T265-Setup" target="_blank" rel="noopener">Intel-RealSense-T265-Setup</a><span class="oss-desc">Building the RealSense T265 driver for ROS 2 from source</span><span class="oss-lang" style="--c:var(--logo)">Guide</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+        <div class="oss-row"><a class="oss-name" href="https://github.com/pboon09/FixSerialPort_Ubuntu" target="_blank" rel="noopener">FixSerialPort_Ubuntu</a><span class="oss-desc">Keeps a USB serial device on the same /dev/ttyACM name</span><span class="oss-lang" style="--c:var(--logo)">Guide</span><span class="oss-go" aria-hidden="true">&#8599;</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="skills">
+    <div class="sec-head reveal"><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-group reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg></span><h3>Programming</h3></div><ul><li><img src="assets/logos/skills/c.svg" alt="">C</li><li><img src="assets/logos/skills/cplusplus.svg" alt="">C++</li><li><img src="assets/logos/skills/python.svg" alt="">Python</li><li><img src="assets/logos/skills/matlab.png" alt="">MATLAB</li></ul></div>
+      <div class="skill-group reveal" style="--d:.06s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v1M15 13v1M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/></svg></span><h3>Robotics Software</h3></div><ul><li><img src="assets/logos/skills/ros.svg" alt="">ROS 2</li><li><img src="assets/logos/skills/ros.svg" alt="">micro-ROS</li><li><img src="assets/logos/skills/ros.svg" alt="">Nav2</li><li><img src="assets/logos/skills/m-lanelet.svg" alt="">Lanelet2</li><li><img src="assets/logos/skills/pinocchio.png" alt="">Pinocchio</li><li><img src="assets/logos/skills/docker.svg" alt="">Docker</li><li><img src="assets/logos/skills/linux.svg" alt="">Linux</li></ul></div>
+      <div class="skill-group reveal" style="--d:.12s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Control &amp; Optimization</h3></div><ul><li><img src="assets/logos/skills/m-nmpc.svg" alt="">NMPC</li><li><img src="assets/logos/skills/m-lqr.svg" alt="">LQR</li><li><img src="assets/logos/skills/m-qp.svg" alt="">Whole-body QP control</li><li><img src="assets/logos/skills/m-trajopt.svg" alt="">Trajectory optimization</li><li><img src="assets/logos/skills/casadi.png" alt="">CasADi</li><li><img src="assets/logos/skills/acados.png" alt="">acados</li></ul></div>
+      <div class="skill-group reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.4 3.4M7 17l3.4-3.4M13.6 10.6 17 7M13.6 13.4 17 17"/></svg></span><h3>Learning &amp; Simulation</h3></div><ul><li><img src="assets/logos/skills/m-rl.svg" alt="">Deep RL (PPO)</li><li><img src="assets/logos/skills/m-curriculum.svg" alt="">Curriculum learning</li><li><img src="assets/logos/skills/pytorch.svg" alt="">PyTorch</li><li><img src="assets/logos/skills/nvidia.svg" alt="">Isaac Lab</li><li><img src="assets/logos/skills/mujoco.png" alt="">MuJoCo</li><li><img src="assets/logos/skills/gazebo.png" alt="">Gazebo</li><li><img src="assets/logos/skills/simulink.png" alt="">Simulink</li></ul></div>
+      <div class="skill-group reveal" style="--d:.06s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Estimation &amp; Navigation</h3></div><ul><li><img src="assets/logos/skills/m-kalman.svg" alt="">Kalman filters (EKF)</li><li><img src="assets/logos/skills/m-slam.svg" alt="">SLAM</li><li><img src="assets/logos/skills/m-lidar.svg" alt="">3D LiDAR localization</li><li><img src="assets/logos/skills/m-gnss.svg" alt="">RTK-GNSS</li></ul></div>
+      <div class="skill-group reveal" style="--d:.12s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Embedded &amp; Hardware</h3></div><ul><li><img src="assets/logos/skills/stmicroelectronics.svg" alt="">STM32</li><li><img src="assets/logos/skills/freertos.png" alt="">FreeRTOS</li><li><img src="assets/logos/skills/nvidia.svg" alt="">NVIDIA Jetson</li><li><img src="assets/logos/skills/m-bus.svg" alt="">DMA I2C / UART</li><li><img src="assets/logos/skills/dassaultsystemes.svg" alt="">SolidWorks</li></ul></div>
+      <div class="skill-group skill-wide reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h10v8H9l-4 3v-3H4z"/><path d="M14 9h6v8h-1v3l-4-3h-5v-4"/></svg></span><h3>Languages</h3></div>
+        <div class="langs">
+          <div class="lang"><b>Thai</b><span>Native</span></div>
+          <div class="lang"><b>English</b><span>IELTS 7.0 overall</span>
+            <ul class="ielts"><li><i>Listening</i>7.5</li><li><i>Reading</i>8.0</li><li><i>Writing</i>6.0</li><li><i>Speaking</i>6.5</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="sec-head reveal"><h2>Contact</h2></div>
+    <div class="contact reveal">
+      <div class="contact-text">
+        <p class="contact-lead">Open to <b>PhD positions</b> and <b>robotics engineering roles</b>.</p>
+        <p>The fastest way to reach me is by email. I'm based in Bangkok, Thailand (UTC+7).</p><p class="local-time" aria-live="off"><span class="lt-dot"></span><span>Now in Bangkok</span><b class="lt-clock">--:--</b><span class="lt-day"></span></p>
+        <div class="btns"><a class="mail-btn" href="mailto:pboonchanachai@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m2 5 10 8 10-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>pboonchanachai@gmail.com</a></div>
+      </div>
+      <ul class="contact-list">
+        <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/phakin-boonchanachai-23428434b/"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg><span>LinkedIn</span>Phakin Boonchanachai</a></li>
+        <li><a target="_blank" rel="noopener" href="https://github.com/pboon09"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.3v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><span>GitHub</span>pboon09</a></li>
+        <li><a target="_blank" rel="noopener" href="https://scholar.google.com/citations?hl=en&amp;user=fvYbgRsAAAAJ"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span>Publications</a></li>
+        <li><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1vX7Vx-fzsIjcRoimQyCZ4eMfZRiUWuCG/view"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>CV</span>Download PDF</a></li>
+      </ul>
+    </div>
   </section>
 </main>
 <footer>© 2026 Phakin Boonchanachai</footer>
-<script src="assets/site.js?v=r17"></script>
+<script src="assets/site.js?v=r31"></script>
 <script data-goatcounter="https://pboon09.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -10,11 +10,14 @@ const reveal = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
 
 const links = [...document.querySelectorAll('header.top nav a')];
-const spy = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting)
-    links.forEach((a) => a.classList.toggle('active', a.hash === '#' + e.target.id));
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+// the menu marks the section under the middle of the screen; a link also lights up for the sections it groups (data-also)
+const spied = [...document.querySelectorAll('main section[id]')];
+const markMenu = () => {
+  let id = '';
+  spied.forEach((s) => { if (s.getBoundingClientRect().top <= innerHeight * 0.45) id = s.id; });
+  links.forEach((a) => a.classList.toggle('active', !!id && (a.hash === '#' + id || (a.dataset.also || '').split(' ').includes(id))));
+};
+if (spied.length) { addEventListener('scroll', markMenu, { passive: true }); addEventListener('resize', markMenu); markMenu(); }
 
 const bar = document.querySelector('.progress');
 const onScroll = () => {
@@ -234,12 +237,21 @@ if (back && tocEl) {
     const from = document.referrer.split('#')[0].replace(/index\.html$/, '');
     if (from && from === back.href.split('#')[0].replace(/index\.html$/, '') && history.length > 1) { e.preventDefault(); history.back(); }
   });
-  // keep the current section's tab in view when the bar is wider than the screen
+  // keep the current section's tab fully in view when the bar is wider than the screen;
+  // positions are measured against the row itself, since offsetLeft counts from the sticky bar and overshoots
   const row = tocEl.querySelector('ol');
-  addEventListener('scroll', () => {
+  let shown = null;
+  const keepTab = () => {
     const a = row.querySelector('a.active');
-    if (a && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - row.clientWidth / 3 });
-  }, { passive: true });
+    if (!a || a === shown || row.scrollWidth <= row.clientWidth) return;
+    shown = a;
+    const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+    const left = a.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+    row.scrollTo({ left: Math.max(0, left - pad - 8) });
+  };
+  addEventListener('scroll', keepTab, { passive: true });
+  addEventListener('resize', () => { shown = null; keepTab(); });
+  keepTab();
 }
 
 // line icons, drawn for this site on a 24 by 24 grid
@@ -285,3 +297,116 @@ const fitTables = () => document.querySelectorAll('table.sys.data').forEach((t) 
 addEventListener('load', fitTables);
 addEventListener('resize', fitTables);
 document.addEventListener('click', (e) => { if (e.target.closest('.tabs button')) fitTables(); });
+
+// the back of the photo is a terminal that types its command and prints its message every time it turns into view.
+// A second after the page opens the photo turns over by itself once, and turns back a few seconds after printing;
+// a click flips it at any time, and then it is left alone.
+const term = document.querySelector('.term');
+if (term && flip && !still) {
+  const [cmd, out, prompt] = term.querySelectorAll('.term-body > span');
+  const cmdHTML = cmd.innerHTML, cmdText = cmd.textContent.slice(2), lines = out.innerHTML.split('\n');
+  let run = 0, touched = false;
+  const blank = () => { cmd.innerHTML = '<b>$</b> <span class="t-cursor"></span>'; out.innerHTML = ''; prompt.style.display = 'none'; };
+  const play = (done) => {
+    const id = ++run; // a newer flip cancels whatever is still typing
+    blank();
+    let i = 0;
+    const type = () => {
+      if (id !== run) return;
+      cmd.innerHTML = '<b>$</b> ' + cmdText.slice(0, ++i) + '<span class="t-cursor"></span>';
+      if (i < cmdText.length) return setTimeout(type, 25 + Math.random() * 35);
+      setTimeout(() => {
+        if (id !== run) return;
+        cmd.innerHTML = cmdHTML;
+        let k = 0;
+        const print = () => {
+          if (id !== run) return;
+          out.innerHTML = lines.slice(0, ++k).join('\n') + (k < lines.length ? '\n' : '');
+          if (k < lines.length) setTimeout(print, 70);
+          else { prompt.style.display = ''; if (done) done(); }
+        };
+        print();
+      }, 300);
+    };
+    setTimeout(type, 650);
+  };
+  blank();
+  flip.addEventListener('click', () => {
+    touched = true;
+    if (flip.getAttribute('aria-pressed') === 'true') play();
+    else run++; // stop typing on the hidden side
+  });
+  // only when the photo is on screen at load, so a visitor who lands lower down is not surprised by it
+  addEventListener('load', () => setTimeout(() => {
+    const r = flip.getBoundingClientRect();
+    if (touched || r.bottom < 0 || r.top > innerHeight) return;
+    flip.setAttribute('aria-pressed', 'true');
+    play(() => setTimeout(() => { if (!touched) flip.setAttribute('aria-pressed', 'false'); }, 6000));
+  }, 1200));
+}
+// cards lean a few degrees toward the pointer (mouse only, and not when motion is reduced)
+if (!still && !noHover) document.querySelectorAll('.proj, .oss-shot').forEach((card) => {
+  const face = card.classList.contains('oss-shot') ? card : card.querySelector('.thumb');
+  if (!face) return;
+  card.addEventListener('mousemove', (e) => {
+    const r = face.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) { card.classList.remove('tilting'); face.style.removeProperty('--rx'); face.style.removeProperty('--ry'); return; }
+    card.classList.add('tilting');
+    face.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
+    face.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+    face.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+    face.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  });
+  card.addEventListener('mouseleave', () => { card.classList.remove('tilting'); face.style.removeProperty('--rx'); face.style.removeProperty('--ry'); });
+});
+
+// a round button returns to the top once the visitor is a screen down
+const toTop = document.createElement('button');
+toTop.type = 'button';
+toTop.className = 'to-top';
+toTop.setAttribute('aria-label', 'Back to top');
+toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }));
+document.body.append(toTop);
+const showTop = () => toTop.classList.toggle('on', scrollY > innerHeight * 0.9);
+addEventListener('scroll', showTop, { passive: true });
+showTop();
+
+// Contact: the time and date in Bangkok right now, and whether it is waking hours there
+const lt = document.querySelector('.local-time');
+if (lt) {
+  const clock = lt.querySelector('.lt-clock'), day = lt.querySelector('.lt-day');
+  const tick = () => {
+    const now = new Date();
+    const part = (o) => new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Bangkok' }, o)).format(now);
+    clock.textContent = part({ hour: '2-digit', minute: '2-digit', hour12: false });
+    day.textContent = part({ weekday: 'long' }) + ' ' + part({ day: '2-digit', month: '2-digit', year: 'numeric' });
+    const h = +part({ hour: '2-digit', hour12: false });
+    lt.classList.toggle('awake', h >= 8 && h < 24);
+  };
+  tick();
+  setInterval(tick, 15000);
+}
+
+// hero name types itself out once on load; every letter keeps its place, so nothing below moves
+const nameH1 = document.querySelector('.hero h1, #about h1');
+if (nameH1 && !still) {
+  const letters = [];
+  nameH1.querySelectorAll('span').forEach((s) => {
+    const txt = s.textContent;
+    s.textContent = '';
+    for (const ch of txt) { const i = document.createElement('i'); i.className = 'nl'; i.textContent = ch; s.appendChild(i); letters.push(i); }
+  });
+  nameH1.classList.add('typing');
+  let k = 0;
+  const step = () => {
+    if (k) letters[k - 1].classList.remove('caret');
+    if (k >= letters.length) { letters[k - 1].classList.add('caret'); setTimeout(() => { letters[k - 1].classList.remove('caret'); nameH1.classList.remove('typing'); }, 1600); return; }
+    letters[k].classList.add('on', 'caret');
+    k++;
+    // a short pause between the two words, like a real typist
+    setTimeout(step, k === nameH1.querySelector('span').textContent.length ? 260 : 70);
+  };
+  setTimeout(step, 350);
+}

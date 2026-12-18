@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f45e04"/>
+      <stop offset="1" stop-color="#f5861f"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <!-- projectile: launch velocity, path, apex and gravity -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 430h660" stroke-width="4" stroke-opacity=".7"/>
+    <path d="M110 430C230 120 470 120 590 430" stroke-width="5" stroke-dasharray="2 16"/>
+    <path d="M110 430 173 267" stroke-width="6"/>
+    <path d="M153.9 283.2 173 267l3.3 24.8" stroke-width="6"/>
+    <path d="M350 200v70" stroke-width="5"/>
+    <path d="M338 256l12 16 12-16" stroke-width="5"/>
+    <path d="M350 200h90" stroke-width="5"/>
+    <path d="M426 188l16 12-16 12" stroke-width="5"/>
+  </g>
+  <circle cx="350" cy="198" r="16" fill="#fff"/>
+  <circle cx="590" cy="430" r="10" fill="#fff"/>
+  <!-- labels -->
+  <g fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">
+    <text x="188" y="282" font-size="34">v₀</text>
+    <text x="362" y="290" font-size="30">g</text>
+    <text x="452" y="210" font-size="30">vₓ</text>
+  </g>
+  <text x="730" y="110" text-anchor="end" fill="#fff" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" font-weight="900" font-size="64">F = ma</text>
+</svg>
