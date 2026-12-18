@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="assets/favicon.png?v=n9">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=r51">
+<link rel="stylesheet" href="assets/style.css?v=r60">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -25,12 +25,14 @@
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
     <nav id="nav">
       <a href="#about">About</a>
+      <a href="#education">Education</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#education" data-also="honors leadership">Education</a>
-      <a href="#open-source">Open Source</a>
+      <a href="#honors">Awards</a>
       <a href="#skills">Skills</a>
+      <a href="#open-source">Open Source</a>
+      <a href="#leadership">Activities</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -95,6 +97,20 @@
       <a href="projects/ackermann-navigation.html" style="--poster:url(media/reel/ackermann.jpg?v=r10)"><video autoplay muted loop playsinline preload="metadata" poster="assets/media/reel/ackermann.jpg?v=r10" src="assets/media/reel/ackermann.mp4?v=r10"></video><span>Autonomous Ackermann Navigation with 3D LiDAR Localization</span></a>
     </div>
   </div>
+
+  <section id="education">
+    <div class="sec-head reveal"><h2>Education</h2></div>
+    <div class="edu reveal">
+      <div class="edu-logo"><img src="assets/logos/kmutt.png" alt="KMUTT"></div>
+      <div>
+        <h3><a href="https://www.kmutt.ac.th" target="_blank" rel="noopener">King Mongkut's University of Technology Thonburi</a></h3>
+        <p class="degree">Bachelor of Engineering in Robotics and Automation Engineering<br>Institute of Field Robotics (FIBO)</p>
+        <p class="years">2023 – 2027 (expected)</p>
+        <p class="extra">Cumulative GPA 3.94 / 4.00<br>Petchra Pra Jom Klao Scholarship</p>
+      </div>
+    </div>
+  </section>
+
   <section id="publications">
     <div class="sec-head reveal"><h2>Publications</h2></div>
     <ul class="pubs">
@@ -136,6 +152,7 @@
       </div></li>
     </ul>
   </section>
+
   <section id="projects">
     <div class="sec-head reveal"><h2>Projects</h2></div>
     <div class="grid">
@@ -195,6 +212,7 @@
       </a>
     </div>
   </section>
+
   <section id="experience">
     <div class="sec-head reveal"><h2>Experience</h2></div>
     <nav class="exp-nav reveal" aria-label="Parts of Experience"><a href="#teaching"><b>01</b><span>Teaching Assistant</span></a><a href="#research"><b>02</b><span>Research Assistant</span></a><a href="#internships"><b>03</b><span>Internships</span></a></nav>
@@ -281,18 +299,7 @@
       </div>
     </div>
   </section>
-  <section id="education">
-    <div class="sec-head reveal"><h2>Education</h2></div>
-    <div class="edu reveal">
-      <div class="edu-logo"><img src="assets/logos/kmutt.png" alt="KMUTT"></div>
-      <div>
-        <h3><a href="https://www.kmutt.ac.th" target="_blank" rel="noopener">King Mongkut's University of Technology Thonburi</a></h3>
-        <p class="degree">Bachelor of Engineering in Robotics and Automation Engineering<br>Institute of Field Robotics (FIBO)</p>
-        <p class="years">2023 – 2027 (expected)</p>
-        <p class="extra">Cumulative GPA 3.94 / 4.00<br>Petchra Pra Jom Klao Scholarship</p>
-      </div>
-    </div>
-  </section>
+
   <section id="honors">
     <div class="sec-head reveal"><h2>Honors &amp; Awards</h2></div>
     <ul class="timeline">
@@ -300,13 +307,27 @@
       <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/kmutt.png" alt="KMUTT"></span><div><div class="when">May 2023</div><h3><a href="https://admission.kmutt.ac.th/afford" target="_blank" rel="noopener">Petchra Pra Jom Klao Scholarship for Innovation, King Mongkut's University of Technology Thonburi</a></h3><p class="what">Full academic scholarship</p><p class="sub">Awarded for outstanding academic performance and innovation potential.</p></div></li>
     </ul>
   </section>
-  <section id="leadership">
-    <div class="sec-head reveal"><h2>Leadership &amp; Activities</h2></div>
-    <ul class="timeline">
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png" alt="FIBOX"></span><div><div class="when">January 2024 – May 2025</div><h3>FIBOX Club, Robotics Competition Club</h3><p class="what">President and Founder</p><p class="sub">Founded the club and led 40 members, with a dedicated workshop, tools, and sponsorships across mechanical, electronics, and software divisions.</p></div></li>
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png" alt="FIBOX"></span><div><div class="when">January 2024 – June 2025</div><h3>TPA Robot Contest Thailand Championship 2025, Pathum Thani, Thailand</h3><p class="what">Team Leader, Autonomous and Manual Robot Mission</p><p class="sub">Led four divisions and built ROS 2 control for omnidirectional Mecanum movement, with localization from wheel odometry and IMU.</p></div></li>
-    </ul>
+
+  <section id="skills">
+    <div class="sec-head reveal"><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-group reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg></span><h3>Programming</h3></div><ul><li><img src="assets/logos/skills/c.svg" alt="">C</li><li><img src="assets/logos/skills/cplusplus.svg" alt="">C++</li><li><img src="assets/logos/skills/python.svg" alt="">Python</li><li><img src="assets/logos/skills/matlab.png" alt="">MATLAB</li></ul></div>
+      <div class="skill-group reveal" style="--d:.06s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v1M15 13v1M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/></svg></span><h3>Robotics Software</h3></div><ul><li><img src="assets/logos/skills/ros.svg" alt="">ROS 2</li><li><img src="assets/logos/skills/ros.svg" alt="">micro-ROS</li><li><img src="assets/logos/skills/ros.svg" alt="">Nav2</li><li><img src="assets/logos/skills/m-lanelet.svg" alt="">Lanelet2</li><li><img src="assets/logos/skills/pinocchio.png" alt="">Pinocchio</li><li><img src="assets/logos/skills/docker.svg" alt="">Docker</li><li><img src="assets/logos/skills/linux.svg" alt="">Linux</li><li><img src="assets/logos/skills/ros.svg" alt="">RViz2</li><li><img src="assets/logos/skills/ros.svg" alt="">SLAM Toolbox</li><li><img src="assets/logos/skills/git.svg" alt="">Git</li></ul></div>
+      <div class="skill-group reveal" style="--d:.12s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Control &amp; Optimization</h3></div><ul><li><img src="assets/logos/skills/m-nmpc.svg" alt="">NMPC</li><li><img src="assets/logos/skills/m-lqr.svg" alt="">LQR</li><li><img src="assets/logos/skills/m-qp.svg" alt="">Whole-body QP control</li><li><img src="assets/logos/skills/m-trajopt.svg" alt="">Trajectory optimization</li><li><img src="assets/logos/skills/casadi.png" alt="">CasADi</li><li><img src="assets/logos/skills/acados.png" alt="">acados</li></ul></div>
+      <div class="skill-group reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.4 3.4M7 17l3.4-3.4M13.6 10.6 17 7M13.6 13.4 17 17"/></svg></span><h3>Learning &amp; Simulation</h3></div><ul><li><img src="assets/logos/skills/m-rl.svg" alt="">Deep RL (PPO)</li><li><img src="assets/logos/skills/m-curriculum.svg" alt="">Curriculum learning</li><li><img src="assets/logos/skills/pytorch.svg" alt="">PyTorch</li><li><img src="assets/logos/skills/nvidia.svg" alt="">Isaac Lab</li><li><img src="assets/logos/skills/nvidia.svg" alt="">Isaac Sim</li><li><img src="assets/logos/skills/mujoco.png" alt="">MuJoCo</li><li><img src="assets/logos/skills/gazebo.png" alt="">Gazebo</li><li><img src="assets/logos/skills/simulink.png" alt="">Simulink</li></ul></div>
+      <div class="skill-group reveal" style="--d:.06s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Estimation &amp; Navigation</h3></div><ul><li><img src="assets/logos/skills/m-kalman.svg" alt="">Kalman filters (EKF)</li><li><img src="assets/logos/skills/m-slam.svg" alt="">SLAM</li><li><img src="assets/logos/skills/m-lidar.svg" alt="">3D LiDAR localization</li><li><img src="assets/logos/skills/m-gnss.svg" alt="">RTK-GNSS</li><li><img src="assets/logos/skills/m-lidar.svg" alt="">Livox MID-360 LiDAR</li><li><img src="assets/logos/skills/intel.svg" alt="">Intel RealSense</li><li><img src="assets/logos/skills/m-imu.svg" alt="">IMUs (BNO055, WT61PC)</li></ul></div>
+      <div class="skill-group reveal" style="--d:.12s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Embedded &amp; Hardware</h3></div><ul><li><img src="assets/logos/skills/stmicroelectronics.svg" alt="">STM32</li><li><img src="assets/logos/skills/freertos.png" alt="">FreeRTOS</li><li><img src="assets/logos/skills/nvidia.svg" alt="">NVIDIA Jetson</li><li><img src="assets/logos/skills/m-bus.svg" alt="">I2C / UART / CAN / Modbus</li><li><img src="assets/logos/skills/espressif.svg" alt="">ESP32</li><li><img src="assets/logos/skills/arduino.svg" alt="">Arduino</li><li><img src="assets/logos/skills/raspberrypi.svg" alt="">Raspberry Pi</li><li><img src="assets/logos/skills/m-motor.svg" alt="">BLDC motors (CyberGear)</li><li><img src="assets/logos/skills/dassaultsystemes.svg" alt="">SolidWorks</li><li><img src="assets/logos/skills/kicad.svg" alt="">KiCad</li></ul></div>
+      <div class="skill-group skill-wide reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h10v8H9l-4 3v-3H4z"/><path d="M14 9h6v8h-1v3l-4-3h-5v-4"/></svg></span><h3>Languages</h3></div>
+        <div class="langs">
+          <div class="lang"><b>Thai</b><span>Native</span></div>
+          <div class="lang"><b>English</b><span>IELTS 7.0 overall</span>
+            <ul class="ielts"><li><i>Listening</i>7.5</li><li><i>Reading</i>8.0</li><li><i>Writing</i>6.0</li><li><i>Speaking</i>6.5</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
+
   <section id="open-source">
     <div class="sec-head reveal"><h2>Open Source</h2></div>
         <div class="oss-groups">
@@ -333,25 +354,15 @@
       </div>
     </div>
   </section>
-  <section id="skills">
-    <div class="sec-head reveal"><h2>Skills</h2></div>
-    <div class="skills">
-      <div class="skill-group reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg></span><h3>Programming</h3></div><ul><li><img src="assets/logos/skills/c.svg" alt="">C</li><li><img src="assets/logos/skills/cplusplus.svg" alt="">C++</li><li><img src="assets/logos/skills/python.svg" alt="">Python</li><li><img src="assets/logos/skills/matlab.png" alt="">MATLAB</li></ul></div>
-      <div class="skill-group reveal" style="--d:.06s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M9 13v1M15 13v1M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/></svg></span><h3>Robotics Software</h3></div><ul><li><img src="assets/logos/skills/ros.svg" alt="">ROS 2</li><li><img src="assets/logos/skills/ros.svg" alt="">micro-ROS</li><li><img src="assets/logos/skills/ros.svg" alt="">Nav2</li><li><img src="assets/logos/skills/m-lanelet.svg" alt="">Lanelet2</li><li><img src="assets/logos/skills/pinocchio.png" alt="">Pinocchio</li><li><img src="assets/logos/skills/docker.svg" alt="">Docker</li><li><img src="assets/logos/skills/linux.svg" alt="">Linux</li></ul></div>
-      <div class="skill-group reveal" style="--d:.12s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h3>Control &amp; Optimization</h3></div><ul><li><img src="assets/logos/skills/m-nmpc.svg" alt="">NMPC</li><li><img src="assets/logos/skills/m-lqr.svg" alt="">LQR</li><li><img src="assets/logos/skills/m-qp.svg" alt="">Whole-body QP control</li><li><img src="assets/logos/skills/m-trajopt.svg" alt="">Trajectory optimization</li><li><img src="assets/logos/skills/casadi.png" alt="">CasADi</li><li><img src="assets/logos/skills/acados.png" alt="">acados</li></ul></div>
-      <div class="skill-group reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m7 7 3.4 3.4M7 17l3.4-3.4M13.6 10.6 17 7M13.6 13.4 17 17"/></svg></span><h3>Learning &amp; Simulation</h3></div><ul><li><img src="assets/logos/skills/m-rl.svg" alt="">Deep RL (PPO)</li><li><img src="assets/logos/skills/m-curriculum.svg" alt="">Curriculum learning</li><li><img src="assets/logos/skills/pytorch.svg" alt="">PyTorch</li><li><img src="assets/logos/skills/nvidia.svg" alt="">Isaac Lab</li><li><img src="assets/logos/skills/mujoco.png" alt="">MuJoCo</li><li><img src="assets/logos/skills/gazebo.png" alt="">Gazebo</li><li><img src="assets/logos/skills/simulink.png" alt="">Simulink</li></ul></div>
-      <div class="skill-group reveal" style="--d:.06s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h3>Estimation &amp; Navigation</h3></div><ul><li><img src="assets/logos/skills/m-kalman.svg" alt="">Kalman filters (EKF)</li><li><img src="assets/logos/skills/m-slam.svg" alt="">SLAM</li><li><img src="assets/logos/skills/m-lidar.svg" alt="">3D LiDAR localization</li><li><img src="assets/logos/skills/m-gnss.svg" alt="">RTK-GNSS</li></ul></div>
-      <div class="skill-group reveal" style="--d:.12s"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>Embedded &amp; Hardware</h3></div><ul><li><img src="assets/logos/skills/stmicroelectronics.svg" alt="">STM32</li><li><img src="assets/logos/skills/freertos.png" alt="">FreeRTOS</li><li><img src="assets/logos/skills/nvidia.svg" alt="">NVIDIA Jetson</li><li><img src="assets/logos/skills/m-bus.svg" alt="">DMA I2C / UART</li><li><img src="assets/logos/skills/dassaultsystemes.svg" alt="">SolidWorks</li></ul></div>
-      <div class="skill-group skill-wide reveal"><div class="skill-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h10v8H9l-4 3v-3H4z"/><path d="M14 9h6v8h-1v3l-4-3h-5v-4"/></svg></span><h3>Languages</h3></div>
-        <div class="langs">
-          <div class="lang"><b>Thai</b><span>Native</span></div>
-          <div class="lang"><b>English</b><span>IELTS 7.0 overall</span>
-            <ul class="ielts"><li><i>Listening</i>7.5</li><li><i>Reading</i>8.0</li><li><i>Writing</i>6.0</li><li><i>Speaking</i>6.5</li></ul>
-          </div>
-        </div>
-      </div>
-    </div>
+
+  <section id="leadership">
+    <div class="sec-head reveal"><h2>Leadership &amp; Activities</h2></div>
+    <ul class="timeline">
+      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png" alt="FIBOX"></span><div><div class="when">January 2024 – May 2025</div><h3>FIBOX Club, Robotics Competition Club</h3><p class="what">President and Founder</p><p class="sub">Founded the club and led 40 members, with a dedicated workshop, tools, and sponsorships across mechanical, electronics, and software divisions.</p></div></li>
+      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png" alt="FIBOX"></span><div><div class="when">January 2024 – June 2025</div><h3>TPA Robot Contest Thailand Championship 2025, Pathum Thani, Thailand</h3><p class="what">Team Leader, Autonomous and Manual Robot Mission</p><p class="sub">Led four divisions and built ROS 2 control for omnidirectional Mecanum movement, with localization from wheel odometry and IMU.</p></div></li>
+    </ul>
   </section>
+
   <section id="contact">
     <div class="sec-head reveal"><h2>Contact</h2></div>
     <div class="contact reveal">
