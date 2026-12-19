@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#f3eee6">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=n10"><link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png?v=n10">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=r69">
+<link rel="stylesheet" href="assets/style.css?v=r88">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -122,28 +122,28 @@
         <h3><a href="projects/otto-somersault.html">OTTO: Dynamics and Control of Wheeled Bipedal Somersaulting Robot</a></h3>
         <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, D. Campolo, K. Thamrongaphichartkul</p>
         <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
-        <p class="desc">A planning and control framework for the forward somersault of a wheeled bipedal robot. Instead of fixing the landing state in advance, the plan bounds the touchdown pitch rate and lands on the recovery controller's own equilibrium. Stance and flight are optimized together on the full-order dynamics, and an NMPC tracks the plan during stance.</p>
+        <p class="desc">A planning and control framework for the forward somersault of a wheeled bipedal robot. Instead of fixing the landing state in advance, <b>the plan bounds the touchdown pitch rate and lands on the recovery controller's own equilibrium</b>. Stance and flight are optimized together on the full-order dynamics, and an NMPC tracks the plan during stance.</p>
         <div class="icon-links"><a class="ic" href="projects/otto-somersault.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
       </div></li>
       <li class="pub reveal"><div class="venue">2027</div><div>
         <h3><a href="projects/otto-rl.html">Region-of-Attraction Reward and Learned Handover for Stand-Up of Wheeled Bipedal Robots</a></h3>
         <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, K. Thamrongaphichartkul</p>
         <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
-        <p class="desc">A learned stand-up for a wheeled bipedal robot that takes its training goal and shaping reward from the region of attraction of the torque-limited LQR balance controller. A handover network recognizes states the balance controller can already catch, so it takes over sooner. On hardware, the stand-up succeeded in every trial from the front, the back and kneeling.</p>
+        <p class="desc">A learned stand-up for a wheeled bipedal robot that takes its training goal and shaping reward from the region of attraction of the torque-limited LQR balance controller. A handover network recognizes states the balance controller can already catch, so it takes over sooner. On hardware, <b>the stand-up succeeded in every trial from the front, the back and kneeling</b>.</p>
         <div class="icon-links"><a class="ic" href="projects/otto-rl.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
       </div></li>
       <li class="pub reveal"><div class="venue">2027</div><div>
         <h3><a href="projects/otto-baseline.html">Event-Triggered Jumping for Wheeled Bipedal Robots from Proprioceptive Phase Detection</a></h3>
         <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, K. Thamrongaphichartkul</p>
         <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
-        <p class="desc">A jump for a wheeled bipedal robot in which every phase after the crouch starts on a measured event, detected from the onboard joint encoders, wheel speeds and IMU alone. Each detector is read only in the phase where its signal is valid. While driving, the event-triggered jump regained balance in all five trials, where a planned-clock baseline fell in all five.</p>
+        <p class="desc">A jump for a wheeled bipedal robot in which every phase after the crouch starts on a measured event, detected from the onboard joint encoders, wheel speeds and IMU alone. Each detector is read only in the phase where its signal is valid. While driving, <b>the event-triggered jump regained balance in all five trials</b>, where a planned-clock baseline fell in all five.</p>
         <div class="icon-links"><a class="ic" href="projects/otto-baseline.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
       </div></li>
       <li class="pub reveal"><div class="venue">2027</div><div>
         <h3><a href="projects/otto-rl.html">Learned Kneeling for Safe Shutdown of Wheeled Bipedal Robots</a></h3>
         <p class="authors"><span class="me">P. Boonchanachai</span>, S. Vongbunyong, K. Thamrongaphichartkul</p>
         <p class="badges"><span class="status review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Under review</span></p>
-        <p class="desc">A reinforcement learning policy, trained with PPO in simulation, that lowers a balancing wheeled bipedal robot onto its folded knees and then releases all torque. On the robot, all 20 kneels from standing reached the knee limit and cut the torque, with body tilt peaking near 15°.</p>
+        <p class="desc">A reinforcement learning policy, trained with PPO in simulation, that lowers a balancing wheeled bipedal robot onto its folded knees and then releases all torque. On the robot, <b>all 20 kneels from standing reached the knee limit and cut the torque</b>, with body tilt peaking near 15°.</p>
         <div class="icon-links"><a class="ic" href="projects/otto-rl.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
       </div></li>
       <li class="pub reveal"><div class="venue">2026</div><div>
@@ -151,7 +151,7 @@
         <p class="authors"><span class="me">P. Boonchanachai</span>, C. Cai, K. Thamrongaphichartkul, H. A. Zaw, S. Krishna</p>
         <p class="conf">IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)<br><span class="loc">Genova, Italy</span></p>
         <p class="badges"><span class="status done"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Published</span></p>
-        <p class="desc">A whole-body compliance controller that treats the mobile base and arm as one kinematic chain in a single quadratic program. Force regulation is a weighted soft task, so contact force takes priority over trajectory tracking when both cannot be met. It runs unchanged on holonomic and nonholonomic platforms.</p>
+        <p class="desc">A whole-body compliance controller that treats the mobile base and arm as one kinematic chain in a single quadratic program. Force regulation is a weighted soft task, so <b>contact force takes priority over trajectory tracking</b> when both cannot be met. It runs unchanged on holonomic and nonholonomic platforms.</p>
         <div class="icon-links"><a class="ic" href="projects/whole-body-compliance.html" title="Details" aria-label="Details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 2v5h5M9 12h8M9 16h8" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="ic ieee" href="https://ieeexplore.ieee.org/document/11658057/" target="_blank" rel="noopener" title="IEEE Xplore" aria-label="IEEE Xplore">IEEE</a></div>
       </div></li>
     </ul>
@@ -246,37 +246,31 @@
           <div class="thumb"><img src="assets/media/cards/fra114.svg?v=a2" alt="" loading="lazy"></div>
           <div class="code">FRA114</div>
           <h3>General Physics for Robotics and Automation Engineering</h3>
-          <p>Tutoring, exam review sessions and quiz design.</p>
         </a>
         <a class="proj course reveal" style="--d:0.06s" href="projects/teaching.html#fra163">
           <div class="thumb"><img src="assets/media/teaching/dropper-test.jpg?v=hd" alt="" loading="lazy"></div>
           <div class="code">FRA163</div>
           <h3>Science in Motion Project and Scientific Process</h3>
-          <p>Designed the Ball Dropper PCB and mentored student project teams.</p>
         </a>
         <a class="proj course reveal" style="--d:0.12s" href="projects/teaching.html#fra271">
           <div class="thumb"><img src="assets/media/teaching/s-motor.jpg?v=hd" alt="" loading="lazy"></div>
           <div class="code">FRA271</div>
           <h3>Robotics Modeling and Experimentation</h3>
-          <p>Co-designed sensor and DC/BLDC motor labs in MATLAB and Simulink.</p>
         </a>
         <a class="proj course reveal" style="--d:0.00s" href="projects/teaching.html#fra233">
           <div class="thumb"><img src="assets/media/teaching/c-pendulum.jpg?v=hd" alt="" loading="lazy"></div>
           <div class="code">FRA233</div>
           <h3>Control Engineering for Robotics</h3>
-          <p>Designed the Kalman filter labs and built STM32 lab hardware and software.</p>
         </a>
         <a class="proj course reveal" style="--d:0.06s" href="projects/teaching.html#fra371">
           <div class="thumb"><img src="assets/media/teaching/helper-side.jpg?v=hd" alt="" loading="lazy"></div>
           <div class="code">FRA371</div>
           <h3>Kinematics of Robot Serial Manipulator</h3>
-          <p>Designed the forward kinematics lab with Modified DH parameters.</p>
         </a>
         <a class="proj course reveal" style="--d:0.12s" href="projects/teaching.html#fra502">
           <div class="thumb"><img src="assets/media/teaching/r-cartpole.jpg?v=hd" alt="" loading="lazy"></div>
           <div class="code">FRA502</div>
           <h3>Advanced Robotic Control and Simulation with ROS 2</h3>
-          <p>Taught pole placement, LQR and MPC with ROS 2, and released open-source tools.</p>
         </a>
       </div>
     </div>
@@ -287,13 +281,13 @@
           <div class="thumb"><img src="assets/media/solar-panel-robot/transport-test-kit.jpg" alt="Transport robot test kit for the solar panel robots" loading="lazy"></div>
           <div class="affil"><img src="assets/logos/fibo.png" alt="">Institute of Field Robotics (FIBO), KMUTT</div>
           <div class="date">August 2024 – November 2025</div>
-          <h3>Research Assistant, Solar Panel Robots</h3><p>Navigation and docking for solar panel robots (EGAT).</p>
+          <h3>Research Assistant, Solar Panel Robots</h3>
         </a>
         <a class="proj reveal" style="--d:0.08s" href="https://fibo.kmutt.ac.th/hospital-automation-research-center-hac-fibo/" target="_blank" rel="noopener">
           <div class="thumb logo"><img src="assets/logos/hac.png" alt="Hospital Automation Research Center (HAC)" loading="lazy"></div>
           <div class="affil"><img src="assets/logos/fibo.png" alt="">Hospital Automation Research Center (HAC), FIBO</div>
           <div class="date">June 2026 – Present</div>
-          <h3>Research Member</h3><p>Robotics and automation for hospitals.</p>
+          <h3>Research Member</h3>
         </a>
       </div>
     </div>
@@ -304,13 +298,13 @@
           <div class="thumb diagram"><img src="assets/media/whole-body-compliance/control-framework.png" alt="Control framework of the whole-body compliance controller" loading="lazy"></div>
           <div class="affil"><img src="assets/logos/astar.png" alt="">A*STAR ARTC, Singapore</div>
           <div class="date">December 2025 – March 2026</div>
-          <h3>Research Intern, Singapore International Pre-Graduate Award (SIPGA)</h3><p>Whole-body compliance control for mobile manipulators.</p>
+          <h3>Research Intern, Singapore International Pre-Graduate Award (SIPGA)</h3>
         </a>
         <a class="proj reveal" style="--d:0.08s" href="projects/rtk-gnss-car.html" data-video="assets/media/cards/rtk.mp4?v=r10">
           <div class="thumb"><img src="assets/media/rtk-gnss-car/flipbot.jpg" alt="The 1/5-scale autonomous car used for RTK-GNSS navigation" loading="lazy"></div>
           <div class="affil"><img src="assets/logos/gensurv.png" alt="">Gensurv Robotics, Bangkok, Thailand</div>
           <div class="date">June 2025 – July 2025</div>
-          <h3>Robotics Software Engineer Intern</h3><p>RTK-GNSS navigation with 2 cm localization.</p>
+          <h3>Robotics Software Engineer Intern</h3>
         </a>
       </div>
     </div>
@@ -374,9 +368,34 @@
   <section id="leadership">
     <div class="sec-head reveal"><h2>Leadership &amp; Activities</h2></div>
     <ul class="timeline">
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png" alt="FIBOX"></span><div><div class="when">January 2024 – May 2025</div><h3>FIBOX Club, Robotics Competition Club</h3><p class="what">President and Founder</p><p class="sub">Founded the club and led 40 members, with a dedicated workshop, tools, and sponsorships across mechanical, electronics, and software divisions.</p></div></li>
-      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png" alt="FIBOX"></span><div><div class="when">January 2024 – June 2025</div><h3>TPA Robot Contest Thailand Championship 2025, Pathum Thani, Thailand</h3><p class="what">Team Leader, Autonomous and Manual Robot Mission</p><p class="sub">Led four divisions and built ROS 2 control for omnidirectional Mecanum movement, with localization from wheel odometry and IMU.</p></div></li>
+      <li class="tl reveal"><span class="tl-logo"><img src="assets/logos/fibox.png?v=a1" alt="FIBOX"></span><div><div class="when">January 2024 – June 2025</div><h3>FIBOX Club, Robotics Competition Club</h3><p class="what">President and Founder</p><p class="sub">After the TPA 2024 national final, <b>founded FIBOX as a club</b> for students who are passionate about robot contests. <b>Led 40 members</b>, managed the budget, found sponsors and followed up on the work of every division. The club is still running today.</p><div class="tl-social"><a class="ic" href="https://www.facebook.com/profile.php?id=61567898032791" target="_blank" rel="noopener" title="FIBOX on Facebook" aria-label="FIBOX on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6V14h2.7v8z"/></svg></a><a class="ic" href="https://www.instagram.com/fibox_club/" target="_blank" rel="noopener" title="FIBOX on Instagram" aria-label="FIBOX on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a></div></div></li>
     </ul>
+    <div class="contests">
+      <a class="sec-intro teach-card reveal" href="projects/robot-contests.html">
+        <span class="teach-text">
+          <span class="affil"><img src="assets/logos/fibo.png" alt="">Robot Contests</span>
+          <span class="teach-line"><span class="when">July 2023 – June 2025</span> · Mainly worked on the software, from robot control and ROS 2 navigation to mission strategy.</span>
+        </span>
+        <span class="teach-btn">Open the contests page<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <div class="courses">
+        <a class="proj course reveal" style="--d:0.00s" href="projects/robot-contests.html#tpa2025">
+          <div class="thumb"><img src="assets/media/activities/card-tpa2025.jpg" alt="" loading="lazy"></div>
+          <div class="code">2025 · TEAM FIBOX</div>
+          <h3>TPA Robot Contest Thailand Championship 2025</h3>
+        </a>
+        <a class="proj course reveal" style="--d:0.06s" href="projects/robot-contests.html#tpa2024">
+          <div class="thumb"><img src="assets/media/activities/card-tpa2024.jpg" alt="" loading="lazy"></div>
+          <div class="code">2024 · TEAM GO DANG</div>
+          <h3>TPA Robot Contest Thailand Championship 2024</h3>
+        </a>
+        <a class="proj course reveal" style="--d:0.12s" href="projects/robot-contests.html#jinpao">
+          <div class="thumb"><img src="assets/media/activities/card-jinpao.jpg?v=3" alt="" loading="lazy"></div>
+          <div class="code">2023 · TEAM NAIA</div>
+          <h3>Jinpao Automation Contest 2023</h3>
+        </a>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
@@ -384,8 +403,8 @@
     <div class="contact reveal">
       <div class="contact-text">
         <p class="contact-lead">Open to <b>PhD positions</b> and <b>robotics engineering roles</b>.</p>
-        <p>The fastest way to reach me is by email. I'm based in Bangkok, Thailand (UTC+7).</p><p class="local-time" aria-live="off"><span class="lt-dot"></span><span>Now in Bangkok</span><b class="lt-clock">--:--</b><span class="lt-day"></span></p>
-        <div class="btns"><a class="mail-btn" href="mailto:pboonchanachai@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m2 5 10 8 10-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>pboonchanachai@gmail.com</a></div>
+        <p class="contact-note">The fastest way to reach me is by email. I'm based in Bangkok, Thailand (UTC+7).</p><p class="local-time" aria-live="off"><span class="lt-dot"></span><span>Now in Bangkok</span><b class="lt-clock">--:--</b><span class="lt-day"></span></p>
+        <div class="parade" aria-hidden="true"></div><div class="btns"><a class="mail-btn" href="mailto:pboonchanachai@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m2 5 10 8 10-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>pboonchanachai@gmail.com</a></div>
       </div>
       <ul class="contact-list">
         <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/phakin-boonchanachai-23428434b/"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg><span>LinkedIn</span>Phakin Boonchanachai</a></li>
@@ -397,7 +416,7 @@
   </section>
 </main>
 <footer>© 2026 Phakin Boonchanachai</footer>
-<script src="assets/site.js?v=r37"></script>
+<script src="assets/site.js?v=r49"></script>
 <script data-goatcounter="https://pboon09.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

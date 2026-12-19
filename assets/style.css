@@ -203,6 +203,8 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .tl .when { font: 700 16px var(--body); color: var(--link); }
 .tl h3 { margin: 6px 0 4px; font-size: 24px; line-height: 1.2; }
 .tl .what { margin: 0; font-weight: 700; }
+/* FIBOX social links: icon buttons on their own line */
+.tl-social { display: flex; gap: 8px; margin-top: 12px; }
 .tl .work { color: var(--text); border-bottom: 2px solid var(--logo); }
 .tl .work::after { content: "\00a0\203a"; color: var(--logo); display: inline-block; transition: transform .2s; }
 .tl .work:hover { text-decoration: none; color: var(--logo); }
@@ -237,6 +239,8 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 @media (max-width: 760px) { .teach-card { flex-direction: column; align-items: flex-start; } }
 .more-link { font-weight: 700; white-space: nowrap; }
 .more-link::after { content: "\00a0\203a"; }
+/* robot contests under Leadership & Activities reuse the teaching card and course cards */
+.contests { margin-top: 40px; }
 .courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
 .course .thumb { aspect-ratio: 16 / 10; }
 .course .code { margin: 14px 0 2px; font: 800 15px var(--body); letter-spacing: .08em; color: var(--logo); }
@@ -282,13 +286,72 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .ielts i { font-style: normal; font-weight: 600; color: var(--muted); }
 
 /* ---------- contact ---------- */
-.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(20px, 3vw, 36px); background: var(--soft); border-left: 6px solid var(--logo); }
+.contact { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(20px, 3vw, 32px); padding: clamp(20px, 3vw, 36px); background: var(--soft); border-left: 6px solid var(--logo); }
 .contact p { margin: 0 0 12px; }
-.contact-lead { font: 600 28px/1.25 var(--head); letter-spacing: -.01em; }
+/* the text spans the box, and each of its two sentences keeps to one line, shrinking a little before it would wrap */
+.contact-text { container-type: inline-size; }
+.contact-lead { font: 600 clamp(18px, 4.2cqi, 28px)/1.25 var(--head); letter-spacing: -.01em; }
+.contact-note { font-size: clamp(15px, 2.6cqi, 18px); }
+@container (min-width: 440px) { .contact-lead { white-space: nowrap; } }
+@container (min-width: 590px) { .contact-note { white-space: nowrap; } }
+/* beside the contact text: a parade of robots crosses the free space; the script sets its size and moves them */
+.contact-text { position: relative; }
+.parade { position: absolute; top: -12px; left: 100%; display: none; pointer-events: none; overflow: hidden; }
+.pb-ground { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--line); }
+.pb-track { position: absolute; left: 0; bottom: 9px; z-index: 2; }
+.pb { position: absolute; left: 0; bottom: 0; pointer-events: auto; cursor: pointer; }
+
+.pb svg { display: block; overflow: visible; }
+.pb-joy { transform-origin: 50% 100%; }
+.pb:hover .pb-joy { animation: pb-joy .6s ease-out infinite; }
+@keyframes pb-joy { 0%, 100% { transform: none; } 20% { transform: scaleY(.85); } 50% { transform: translateY(-18px) scaleY(1.05); } 80% { transform: scaleY(.9); } }
+.pb .or { fill: #f45e04; } .pb .dk { fill: #2b2521; } .pb .gy { fill: #9a8f84; } .pb .wh { fill: #fff; }
+.pb .ln { fill: none; stroke: #2b2521; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pb-eye { animation: pb-blink 3.6s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes pb-blink { 0%, 44%, 50%, 100% { transform: none; } 47% { transform: scaleY(.1); } }
+.pb-wheel { animation: pb-spin .8s linear infinite; transform-box: fill-box; transform-origin: center; }
+.pb-car .pb-wheel { animation-duration: .3s; }
+@keyframes pb-spin { to { transform: rotate(360deg); } }
+.pb-hop { animation: pb-hop 2.6s infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes pb-hop { 0%, 55% { transform: none; } 62% { transform: scaleY(.82); } 70% { transform: translateY(-26px) scaleY(1.05); } 78% { transform: translateY(-30px); } 88% { transform: scaleY(.85); } 94%, 100% { transform: none; } }
+.pb-leg { transform-box: fill-box; transform-origin: 50% 0; animation: pb-trot .5s ease-in-out infinite alternate; }
+.pb-leg.b { animation-delay: -.5s; }
+@keyframes pb-trot { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+.pb-bob { animation: pb-bob .25s ease-in-out infinite alternate; }
+@keyframes pb-bob { to { transform: translateY(1.5px); } }
+.pb-hover { animation: pb-hover 1.8s ease-in-out infinite alternate; }
+@keyframes pb-hover { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+.pb-rotor { animation: pb-rotor .12s linear infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes pb-rotor { to { transform: scaleX(.2); } }
+.pb-wave { transform-origin: 44px 30px; animation: pb-wave 1.1s ease-in-out infinite alternate; }
+@keyframes pb-wave { from { transform: rotate(-28deg); } to { transform: rotate(18deg); } }
+.pb-reach { transform-origin: 30px 52px; animation: pb-reach 2.2s ease-in-out infinite alternate; }
+@keyframes pb-reach { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+.pb-lidar { transform-box: fill-box; transform-origin: center; animation: pb-spin .6s linear infinite; }
+.pb-speed { animation: pb-speed .4s linear infinite; }
+@keyframes pb-speed { from { opacity: .7; transform: translateX(0); } to { opacity: 0; transform: translateX(-10px); } }
+.pb-step, .pb-arm2 { transform-origin: 25px 50px; animation: pb-step .7s ease-in-out infinite alternate; }
+.pb-arm2 { transform-origin: 25px 26px; }
+.pb-step.b, .pb-arm2.a { animation-delay: -.7s; }
+@keyframes pb-step { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+.pb-bob2 { animation: pb-bob .35s ease-in-out infinite alternate; }
+.pb-hexa .pb-leg { animation-duration: .35s; }
+.pb-pan { transform-origin: 58px 20px; animation: pb-pan 3s ease-in-out infinite; }
+@keyframes pb-pan { 0%, 100% { transform: none; } 30% { transform: translateX(-3px) rotate(-6deg); } 60% { transform: translateX(3px) rotate(6deg); } }
+.pb-tread { animation: pb-tread .4s linear infinite; }
+@keyframes pb-tread { to { stroke-dashoffset: -8; } }
+.pb-ball { animation: pb-ball 2.4s ease-out infinite; opacity: 0; }
+@keyframes pb-ball { 0%, 58% { transform: none; opacity: 0; } 60% { opacity: 1; transform: none; } 75% { transform: translate(34px, -26px); opacity: 1; } 92% { transform: translate(70px, 6px); opacity: 1; } 100% { transform: translate(80px, 30px); opacity: 0; } }
+.pb-recoil { animation: pb-recoil 2.4s infinite; }
+@keyframes pb-recoil { 0%, 58%, 72%, 100% { transform: none; } 62% { transform: translate(-3px, 2px); } }
+.pb-flag { transform-origin: -10px 44px; animation: pb-flag 1.3s ease-in-out infinite alternate; }
+@keyframes pb-flag { from { transform: skewY(-3deg) scaleX(1); } to { transform: skewY(3deg) scaleX(.97); } }
+.pb-heart { position: absolute; width: 16px; height: 16px; pointer-events: none; fill: #e8453c; }
+@media (prefers-reduced-motion: reduce) { .parade * { animation: none !important; } }
 .contact-lead b { color: var(--logo); font-weight: 700; }
 .contact .btns { margin-top: 18px; }
 .contact .btns a { overflow-wrap: anywhere; }
-.contact-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--logo); }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--logo); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
 .contact-list .ci { width: 20px; height: 20px; flex: none; fill: currentColor; color: var(--logo); }
 .mail-btn { display: inline-flex; align-items: center; gap: 10px; }
 .mail-btn svg { width: 18px; height: 18px; flex: none; }
@@ -298,13 +361,12 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .contact-list a:hover { color: var(--logo); text-decoration: none; padding-left: 10px; }
 @media (max-width: 860px) {
   .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .contact { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .skills { grid-template-columns: 1fr; }
   .skill-group h3 { font-size: 19px; }
   .skill-group li { font-size: 14px; }
-  .contact-lead { font-size: 21px; }
+  .contact-list { grid-template-columns: 1fr; }
 }
 
 /* ---------- the back of the photo is a terminal that prints the profile as a ROS 2 message ---------- */

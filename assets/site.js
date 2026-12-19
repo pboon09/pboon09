@@ -392,7 +392,7 @@ const showTop = () => toTop.classList.toggle('on', scrollY > innerHeight * 0.9);
 addEventListener('scroll', showTop, { passive: true });
 showTop();
 
-// Contact: the time and date in Bangkok right now, and whether it is waking hours there
+// Contact: the time and date in Bangkok right now, green while I am available (7 am to midnight)
 const lt = document.querySelector('.local-time');
 if (lt) {
   const clock = lt.querySelector('.lt-clock'), day = lt.querySelector('.lt-day');
@@ -401,8 +401,8 @@ if (lt) {
     const part = (o) => new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: 'Asia/Bangkok' }, o)).format(now);
     clock.textContent = part({ hour: '2-digit', minute: '2-digit', hour12: false });
     day.textContent = part({ weekday: 'long' }) + ' ' + part({ day: '2-digit', month: '2-digit', year: 'numeric' });
-    const h = +part({ hour: '2-digit', hour12: false });
-    lt.classList.toggle('awake', h >= 8 && h < 24);
+    const h = +part({ hour: '2-digit', hourCycle: 'h23' });
+    lt.classList.toggle('awake', h >= 7);  // green from 7 am to midnight
   };
   tick();
   setInterval(tick, 15000);
@@ -437,3 +437,120 @@ document.addEventListener('fullscreenchange', () => {
   if (v && v.tagName === 'VIDEO' && v.videoHeight > v.videoWidth) o.lock('portrait').catch(() => {});
   else if (!v && o.unlock) o.unlock();
 });
+
+// Contact: a parade of robots crosses the free space beside the text, each moving its own way.
+// Hearts pop up over them now and then, and one jumps for joy under the mouse.
+(() => {
+  const pd = document.querySelector('.parade');
+  if (!pd) return;
+  const box = pd.parentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const eyes = (pts) => pts.map(([x, y]) => `<circle class="dk pb-eye" cx="${x}" cy="${y}" r="2"/>`).join('');
+  const wheel = (x, y, r) => `<g transform="translate(${x} ${y})"><g class="pb-wheel"><circle class="dk" r="${r}"/><path d="M${-r * .6} 0H${r * .6}M0 ${-r * .6}V${r * .6}" stroke="#9a8f84" stroke-width="2" stroke-linecap="round"/><circle class="or" r="${r * .28}"/></g></g>`;
+  const ROBOTS = [
+    { name: 'otto', speed: 42, h: 74, at: 0.1, lane: 0, vb: '0 0 60 80', art:
+      `<g class="pb-hop"><path class="ln" d="M30 26 L39 45 L30 64"/><circle class="or" cx="39" cy="45" r="3.5"/>
+       <rect class="or" x="12" y="2" width="36" height="25" rx="8"/><rect class="wh" x="18" y="8" width="24" height="10" rx="5"/>${eyes([[25, 13], [35, 13]])}
+       ${wheel(30, 68, 11)}</g>` },
+    { name: 'quad', speed: 34, h: 56, at: 0.62, lane: 1, vb: '0 0 96 62', art:
+      `<g class="pb-bob">${[[24, 'a'], [32, 'b'], [62, 'b'], [70, 'a']].map(([x, k]) => `<path class="ln pb-leg ${k}" d="M${x} 30 L${x + 5} 44 L${x} 58" style="stroke-width:4.5"/>`).join('')}
+       <rect class="or" x="14" y="16" width="64" height="18" rx="7"/><rect class="dk" x="30" y="11" width="18" height="6" rx="2"/>
+       <rect class="or" x="72" y="6" width="22" height="16" rx="6"/><rect class="wh" x="78" y="10" width="13" height="7" rx="3.5"/>${eyes([[82, 13.5], [88, 13.5]])}</g>` },
+    { name: 'car', speed: 105, h: 34, at: 0.35, lane: 0, vb: '0 0 100 40', art:
+      `<g class="pb-speed"><path d="M-6 16H-22M-4 24H-26M-6 32H-18" stroke="#9a8f84" stroke-width="2" stroke-linecap="round"/></g>
+       <path class="or" d="M6 30 L10 18 Q14 14 26 14 L60 14 Q70 14 78 19 L94 24 Q98 26 96 30 Z"/><rect class="dk" x="40" y="5" width="16" height="10" rx="3"/>
+       <g transform="translate(48 8)"><g class="pb-lidar"><circle class="dk" r="4.5"/><circle class="or" cx="2.4" r="1.6"/></g></g>
+       <rect class="wh" x="64" y="17" width="12" height="6" rx="3"/>${eyes([[68, 20], [73, 20]])}${wheel(24, 32, 8)}${wheel(80, 32, 8)}` },
+    { name: 'drone', speed: 52, h: 56, at: 0.8, lane: 0, vb: '-124 0 214 62', fly: true, art:
+      `<g class="pb-hover"><path d="M36 29 L-10 33 M54 29 L-10 55" stroke="#6b5b4b" stroke-width="1.2" fill="none"/><g class="pb-flag"><rect x="-118" y="31" width="108" height="26" rx="3" fill="#fff" stroke="#d9cfc1" stroke-width="1.5"/><image href="assets/logo.png" x="-113" y="34" width="98" height="20.4" preserveAspectRatio="xMidYMid meet"/></g><path d="M10 14H80" stroke="#2b2521" stroke-width="4" stroke-linecap="round"/>
+       <rect class="dk" x="8" y="6" width="4" height="9" rx="2"/><rect class="dk" x="78" y="6" width="4" height="9" rx="2"/>
+       <ellipse class="gy pb-rotor" cx="10" cy="5" rx="12" ry="2.5"/><ellipse class="gy pb-rotor" cx="80" cy="5" rx="12" ry="2.5" style="animation-delay:-.06s"/>
+       <rect class="or" x="28" y="10" width="34" height="18" rx="8"/><rect class="wh" x="35" y="14" width="20" height="8" rx="4"/>${eyes([[41, 18], [49, 18]])}
+       <path d="M36 28 L32 36 M54 28 L58 36" stroke="#2b2521" stroke-width="3" stroke-linecap="round"/></g>` },
+    { name: 'arm', speed: 28, h: 62, at: 0.92, lane: 1, vb: '0 0 84 80', art:
+      `<g class="pb-reach"><path class="ln" d="M30 52 L44 30"/><g class="pb-wave"><path class="ln" d="M44 30 L64 22"/>
+       <path d="M64 22 L72 16 M64 22 L72 28" stroke="#2b2521" stroke-width="4" stroke-linecap="round"/><circle class="or" cx="64" cy="22" r="3.5"/></g>
+       <circle class="or" cx="44" cy="30" r="4"/></g><rect class="dk" x="24" y="46" width="14" height="8" rx="3"/>
+       <rect class="or" x="8" y="52" width="60" height="18" rx="6"/><rect class="wh" x="44" y="56" width="18" height="8" rx="4"/>${eyes([[49, 60], [57, 60]])}
+       ${wheel(20, 72, 7)}${wheel(56, 72, 7)}` },
+    { name: 'human', speed: 22, h: 80, at: 0.2, lane: 1, vb: '0 0 50 88', art:
+      `<g class="pb-bob2"><path class="ln pb-arm2 a" d="M25 26 L27 38 L25 48" style="stroke:#9a8f84;stroke-width:4.5"/>
+       <path class="ln pb-step b" d="M25 50 L27 66 L25 82 L31 82" style="stroke:#9a8f84"/><path class="ln pb-step a" d="M25 50 L27 66 L25 82 L31 82"/>
+       <rect class="or" x="14" y="22" width="22" height="30" rx="7"/><rect class="dk" x="22" y="18" width="6" height="5"/>
+       <rect class="or" x="13" y="1" width="24" height="18" rx="7"/><rect class="wh" x="19" y="6" width="16" height="8" rx="4"/>${eyes([[24, 10], [30, 10]])}
+       <path class="ln pb-arm2 b" d="M25 26 L27 38 L25 48" style="stroke-width:4.5"/></g>` },
+    { name: 'hexa', speed: 30, h: 46, at: 0.05, lane: 2, vb: '0 0 96 50', art:
+      `<g class="pb-bob">${[[26, 'b', 1], [46, 'a', 1], [66, 'b', 1], [22, 'a', 0], [42, 'b', 0], [62, 'a', 0]].map(([x, k, far]) =>
+        `<path class="ln pb-leg ${k}" d="M${x} 22 L${x + 9} 12 L${x + 14} 46" style="stroke-width:4;${far ? 'stroke:#9a8f84' : ''}"/>`).join('')}
+       <rect class="or" x="14" y="14" width="64" height="16" rx="8"/><rect class="or" x="72" y="8" width="20" height="16" rx="6"/>
+       <rect class="wh" x="77" y="12" width="12" height="7" rx="3.5"/>${eyes([[81, 15.5], [86, 15.5]])}</g>` },
+    { name: 'rover', speed: 18, h: 58, at: 0.5, lane: 2, vb: '0 0 84 60', art:
+      `<g class="pb-pan"><path class="ln" d="M58 20 V8" style="stroke-width:3.5"/><rect class="or" x="46" y="-4" width="26" height="14" rx="5"/>
+       <rect class="wh" x="51" y="-1" width="17" height="8" rx="4"/>${eyes([[56, 3], [63, 3]])}</g>
+       <rect class="or" x="12" y="20" width="58" height="20" rx="6"/><path d="M20 26H44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+       <rect class="dk" x="4" y="38" width="74" height="20" rx="10"/><rect class="pb-tread" x="6" y="40" width="70" height="16" rx="8" fill="none" stroke="#9a8f84" stroke-width="2" stroke-dasharray="4 4"/>
+       ${wheel(16, 48, 6)}${wheel(41, 48, 6)}${wheel(66, 48, 6)}` },
+    { name: 'launch', speed: 36, h: 62, at: 0.7, lane: 0, vb: '0 0 80 66', art:
+      `<circle class="dk pb-ball" cx="60" cy="14" r="4"/>
+       <g class="pb-recoil"><rect class="dk" x="38" y="16" width="30" height="11" rx="4" transform="rotate(-35 40 26)"/></g>
+       <rect class="or" x="8" y="26" width="56" height="26" rx="8"/><rect class="wh" x="14" y="31" width="20" height="9" rx="4.5"/>${eyes([[20, 35.5], [28, 35.5]])}
+       <rect class="dk" x="42" y="32" width="14" height="5" rx="2.5"/>${wheel(20, 56, 8)}${wheel(52, 56, 8)}` },
+  ];
+  // three lanes, each farther back smaller and fainter, with its own ground line
+  const LANE = [{ b: 9, s: 1, o: 1 }, { b: 38, s: .84, o: .92 }, { b: 64, s: .7, o: .82 }];
+  LANE.forEach((l, i) => { const g = document.createElement('div'); g.className = 'pb-ground'; g.style.bottom = (l.b - 1) + 'px'; g.style.opacity = 1 - i * .25; pd.append(g); });
+  const bots = ROBOTS.map((r) => {
+    const [, , vw, vh] = r.vb.split(' ').map(Number);
+    // two copies one parade-width apart: as one leaves on the right, the other comes in on the left
+    const el = document.createElement('div');
+    el.className = 'pb-track';
+    const h = Math.round(r.h * LANE[r.lane].s);
+    el.style.zIndex = 3 - r.lane; el.style.opacity = LANE[r.lane].o;
+    const one = `<div class="pb pb-${r.name}"><div class="pb-joy"><svg viewBox="${r.vb}" width="${(h * vw / vh).toFixed(0)}" height="${h}">${r.art}</svg></div></div>`;
+    el.innerHTML = one + one;
+    const copies = [...el.children];
+    copies.forEach((k) => k.addEventListener('mouseenter', () => heart(k)));
+    pd.append(el);
+    return { ...r, el, copies, w: h * vw / vh, anim: null };
+  });
+  const HEART = '<path d="M8 14.5 1.6 8.3A3.9 3.9 0 0 1 8 3.6a3.9 3.9 0 0 1 6.4 4.7Z"/>';
+  const heart = (el) => {
+    const b = el.getBoundingClientRect(), p = pd.getBoundingClientRect();
+    const mid = b.left + b.width / 2;
+    if (mid < p.left || mid > p.right) return;
+    const h = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    h.setAttribute('viewBox', '0 0 16 16'); h.setAttribute('class', 'pb-heart'); h.innerHTML = HEART;
+    h.style.left = (b.left - p.left + b.width / 2 - 8) + 'px'; h.style.top = (b.top - p.top - 14) + 'px';
+    pd.append(h);
+    h.animate([{ transform: 'translateY(0) scale(.4)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.15)', opacity: 1, offset: .25 },
+               { transform: 'translateY(-34px) scale(.9)', opacity: 0 }], { duration: 1400, easing: 'ease-out' }).onfinish = () => h.remove();
+  };
+  let W = 0, H = 0;
+  const start = () => {
+    bots.forEach((b, i) => {
+      if (b.anim) b.anim.cancel();
+      b.el.style.bottom = (b.fly ? Math.round(H * 0.64) : LANE[b.lane].b) + 'px';
+      b.copies[1].style.left = -W + 'px';
+      if (still) { b.el.style.transform = `translateX(${(W - b.w) * (i + .5) / bots.length}px)`; return; }
+      b.anim = b.el.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${W}px)` }],
+        { duration: W / b.speed * 1000, iterations: Infinity, iterationStart: b.at });
+    });
+  };
+  const place = () => {
+    let right = 0;
+    for (const el of box.querySelectorAll('.contact-lead, .contact-note, .local-time, .btns')) {
+      const r = document.createRange(); r.selectNodeContents(el);
+      for (const q of r.getClientRects()) right = Math.max(right, q.right);
+    }
+    const left = right - box.getBoundingClientRect().left + 40, free = box.clientWidth - left;
+    if (free < 240) { pd.style.display = 'none'; W = 0; return; }
+    pd.style.display = 'block'; pd.style.left = left + 'px'; pd.style.width = free + 'px';
+    const h = box.clientHeight + 24; pd.style.height = h + 'px';
+    if (Math.abs(free - W) > 2 || Math.abs(h - H) > 2) { W = free; H = h; start(); }
+  };
+  new ResizeObserver(place).observe(box);
+  if (document.fonts) document.fonts.ready.then(place);
+  // the parade stops while the contact box is off screen
+  new IntersectionObserver(([e]) => bots.forEach((b) => b.anim && (e.isIntersecting ? b.anim.play() : b.anim.pause()))).observe(box);
+  if (!still) setInterval(() => { if (W) bots[Math.floor(Math.random() * bots.length)].copies.forEach(heart); }, 1800);
+})();

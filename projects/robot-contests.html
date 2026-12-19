@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Contests · Phakin Boonchanachai</title>
+<meta name="description" content="Three robot contests from 2023 to 2025, from Mecanum drive and line following to ROS 2 control with camera vision.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pboon09">
+<meta property="og:title" content="Phakin Boonchanachai">
+<meta property="og:description" content="Three robot contests from 2023 to 2025, from Mecanum drive and line following to ROS 2 control with camera vision.">
+<meta property="og:url" content="https://pboon09.github.io/pboon09/projects/robot-contests.html">
+<meta property="og:image" content="https://pboon09.github.io/pboon09/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://pboon09.github.io/pboon09/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3eee6">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=n10"><link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon.png?v=n10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=r88">
+<style>
+main .d-sec p,main .d-sec li{font-size:18px;line-height:1.65}
+#intro .figs{margin-top:0}
+main .d-sec .sub{margin:16px 0 4px;font-size:18px;font-weight:700;line-height:1.5}
+main .d-sec ul{margin:6px 0 0;padding-left:20px}main .d-sec li{margin:4px 0}main .d-sec li::marker{color:var(--logo)}
+main .d-sec ul.ref{list-style:none;padding:0}main .d-sec ul.ref li{margin:0;padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}main .d-sec ul.ref li:last-child{border-bottom:0}.ref a{font-weight:700;color:var(--link)}
+.d-sec code{font-size:.92em}
+@media(max-width:640px){.d-sec.la>h2,.d-sec.lc>h2{font-size:24px;line-height:1.3}}#intro{margin-bottom:38px}
+.d-sec.lb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;margin-top:0;padding:46px 0 42px;border-top:2px solid rgba(60,40,20,.22);scroll-margin-top:84px}
+main .d-sec.lb>.code{margin:0;font-size:28px;font-weight:800;line-height:1.2;color:var(--logo)}
+.d-sec.lb h2{margin:0;padding:0;border:0;font-size:28px;line-height:1.3}.d-sec.lb h2::before,.d-sec.lb h2::after{content:none}
+.lb .g{margin-top:30px}
+.d-sec.lb h3{margin:0 0 12px;padding:0 0 8px;font-size:21px;line-height:1.4;color:var(--link);border-bottom:1px solid var(--line)}
+main .d-sec.lb .sub{margin:16px 0 4px;font-size:16px;font-weight:700;letter-spacing:.03em;color:var(--muted)}
+main .d-sec.lb h3+.sub{margin-top:0}
+main .d-sec.lb ul{margin-top:0}main .d-sec.lb li{font-size:18px;line-height:1.6;margin:6px 0}
+main .d-sec.lb .sub+ul{margin-left:2px;padding-left:34px;border-left:3px solid rgba(244,94,4,.25)}
+main .d-sec.lb ul.ref{padding-left:18px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}.ph figure{margin:0}.ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;margin:0;background:#fff;border:1px solid var(--line);border-radius:8px}
+.d-sec .ph figcaption{margin-top:7px;font-size:16px;font-weight:500;line-height:1.4;color:var(--muted);text-align:left}
+@media(max-width:640px){.d-sec.lb{grid-template-columns:1fr;gap:4px;padding:30px 0 28px}main .d-sec.lb>.code{font-size:24px}.d-sec.lb h2{font-size:24px}.d-sec.lb h3{font-size:18px}.ph{grid-template-columns:1fr}main .d-sec.lb .sub+ul{padding-left:30px}}
+main .d-sec.lb>.code{padding-top:9px;font-size:16px;font-weight:600;line-height:1.4;letter-spacing:.04em;color:var(--muted)}
+.d-sec.lb h2{font-size:28px;font-weight:800;line-height:1.25;color:var(--logo);text-wrap:balance}
+@media(max-width:640px){main .d-sec.lb>.code{padding-top:0;font-size:16px}.d-sec.lb h2{font-size:24px}}
+
+.d-sec.lb h2{color:var(--text);text-wrap:balance}.d-sec.lb h2::before,.d-sec.lb h2::after{content:none}
+.d-sec.lb{display:flex;flex-direction:column;gap:0;border-top:0;padding:0;margin-top:76px;text-align:left}
+.d-sec.lb>.r{display:contents}
+.d-sec.lb h2{order:2;margin:6px 0 0;padding:0 0 18px;font-size:28px;line-height:1.18;letter-spacing:-.01em;border-bottom:3px solid var(--text)}
+main .d-sec.lb>.code{order:1;margin:0;padding:0;font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--logo)}
+.d-sec.lb .r>.g,.d-sec.lb .r>.ph{order:3}
+.d-sec.lb h3{border:0!important;padding:0!important;font-size:18px}
+@media(max-width:640px){.d-sec.lb{margin-top:54px}.d-sec.lb h2{font-size:28px}}
+/* larger reading sizes */
+main .d-sec.lb>.code{font-size:18px}
+main .d-sec.lb .sub{font-size:18px;color:var(--text);letter-spacing:0}
+main .d-sec.lb li,main .d-sec p,main .d-sec li{font-size:18px}
+main .d-sec.lb h3{font-size:21px}
+.d-sec .ph figcaption,.d-sec figcaption,main .d-sec #intro figcaption{font-size:18px;color:var(--text)}
+@media(min-width:1360px){.page-grid{grid-template-columns:300px minmax(0,900px)}}
+.toc .toc-title{font-size:18px}.toc .dot{font-size:16px;flex:0 0 28px}.toc a>.dot+*{min-width:0}
+.d-sec.lb h2{font-size:28px;line-height:1.3;text-wrap:wrap;padding-bottom:12px}
+.d-sec.lb{margin-top:0;padding-top:0;padding-bottom:0}
+#intro{margin-bottom:0;padding-bottom:0}.d-sec.lb{margin-top:52px}
+@media(max-width:640px){.d-sec.lb h2{font-size:24px}.d-sec.lb{margin-top:40px}}
+.ph.three{grid-template-columns:repeat(3,1fr)}.ph.three img{aspect-ratio:3/4}
+@media(max-width:640px){.ph.three{grid-template-columns:1fr}}
+main .d-sec .ph figcaption{text-align:center}
+.ph.one{grid-template-columns:1fr}.ph.one img{aspect-ratio:1500/712}
+.d-sec.lb .r>.fig-row{order:3;margin-top:30px}
+.d-sec.lb .r>.g p{margin:0 0 10px}
+</style></head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="pboon09"></a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav id="nav">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#education">Education</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#honors">Awards</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#open-source">Open Source</a>
+      <a href="../index.html#leadership">Activities</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<div class="band">
+  <div class="wrap narrow band-row">
+    <a class="back" href="../index.html#leadership" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="band-text">
+      <div class="d-affil reveal"><img src="../assets/logos/fibo.png" alt=""><span>Institute of Field Robotics (FIBO), KMUTT</span></div>
+      <h1 class="reveal">Robot Contests</h1>
+      <p class="d-date reveal">July 2023 – June 2025</p>
+  
+    </div></div>
+</div>
+<div class="page-grid">
+<aside class="toc-col"><nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol><li><a href="#intro"><span class="dot">1</span>Overview</a></li><li><a href="#tpa2025"><span class="dot">2</span>TPA Robot Contest Thailand Championship 2025</a></li><li><a href="#tpa2024"><span class="dot">3</span>TPA Robot Contest Thailand Championship 2024</a></li><li><a href="#jinpao"><span class="dot">4</span>Jinpao Automation Contest 2023</a></li></ol><div class="toc-bar"><span></span></div></nav></aside>
+<main class="wrap narrow">
+<section class="d-sec reveal" id="intro"><h2>Overview</h2><p>Robot contests taught me how to build a robot with a team and make it work on the day. From 2023 to 2025 I joined three national contests, and in each one I <b>mainly worked on the software</b>, from how the robot drives and knows where it is to the mission strategy it follows in every match.</p><p>These contests gave me experience in <b>handling tight deadlines and problems that only appear on the field</b>, and helped me develop my skills in robot control, ROS and working closely with the mechanical and electronics teams.</p></section>
+<section class="d-sec reveal lb" id="tpa2025"><p class="code">September 2024 – June 2025</p><div class="r"><h2>TPA Robot Contest Thailand Championship 2025</h2><div class="g"><h3>The Game</h3><p>The game followed the ABU Robocon 2025 rules, a <b>robot basketball match</b> between a red team and a blue team on a <b>15 by 8 m court</b> with a real basketball hoop.</p><ul><li>Each team has <b>two robots</b>, which can be <b>driven by hand or run on their own</b>.</li><li>The teams <b>take turns to attack</b>, with <b>20 seconds to take a shot</b>, while the defending team <b>blocks, steals and collects missed shots</b>.</li><li>A shot scores <b>2 points</b>, a shot from the 3-point zone scores <b>3</b>, and a <b>dunk, where the robot jumps by itself, scores 7</b>.</li></ul></div><div class="g"><h3>My Role</h3><p>I <b>programmed the main robot</b>, from driving to shooting, all in ROS 2.</p><ul><li>I designed the <b>omnidirectional drive and its kinematics</b>, so the robot moves in any direction from a joystick.</li><li>I took the backboard position from the vision team&#39;s RealSense camera and turned it into the <b>shooting force for the real distance to the hoop</b>.</li><li>I brought driving, vision and shooting together as <b>ROS 2 nodes working as one system</b>, so the robot could <b>receive a pass, dribble and shoot in a real match</b>.</li></ul></div><div class="g"><h3>Result</h3><p>Team FIBOX <b>reached the national final</b>.</p></div><div class="fig-row" style="grid-template-columns:0.751fr 0.751fr 0.5625fr"><figure data-r="0.751"><img class="zoom" src="../assets/media/activities/tpa2025-robot.jpg" alt="The FIBOX robot at TPA 2025" loading="lazy"><figcaption>The FIBOX robot at TPA 2025</figcaption></figure><figure data-r="0.751"><img class="zoom" src="../assets/media/activities/tpa2025-robot2.jpg" alt="Tuning the robot before a match" loading="lazy"><figcaption>Tuning the robot before a match</figcaption></figure><figure data-r="0.5625"><video src="../assets/media/activities/tpa2025-shot.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>A shot into the hoop in testing</figcaption></figure></div><div class="fig-row" style="grid-template-columns:1.783fr"><figure data-r="1.783"><video src="../assets/media/activities/tpa2025-match.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>FIBOX in a match broadcast</figcaption></figure></div></div></section>
+<section class="d-sec reveal lb" id="tpa2024"><p class="code">September 2023 – June 2024</p><div class="r"><h2>TPA Robot Contest Thailand Championship 2024</h2><div class="g"><h3>The Game</h3><p>The <b>Harvest Day</b> game followed the ABU Robocon 2024 rules, based on <b>rice farming on the terraced fields of Vietnam</b>, in a <b>3-minute match</b> between a red team and a blue team.</p><ul><li>Each team has two robots. The first can be driven by hand or run on its own, while the second must be <b>fully autonomous</b> and is the only robot allowed in the last area.</li><li>In the first area the robots <b>plant 12 seedlings</b>, and in the second they <b>harvest the team&#39;s paddy rice and the empty grain</b> into a storage zone.</li><li>In the last area the autonomous robot <b>stores the paddy rice in 5 silos</b>. Filling 3 silos with at least two of the team&#39;s own rice, with its colour on top, <b>wins the match at once</b>.</li></ul></div><div class="g"><h3>My Role</h3><p>I <b>programmed the autonomous robot</b> and <b>set the team&#39;s main strategy</b>.</p><ul><li>I gave the robots <b>position feedback</b>, so each one knows where it is on the field and when it has reached its target.</li><li>I connected <b>two microcontrollers over UART and ROS</b>, so the robot&#39;s boards work as one system.</li><li>I <b>fused an IMU with the wheel encoders</b> for <b>dead reckoning</b>, so the robot drives straight. I <b>taught myself this from scratch</b> for the contest.</li></ul></div><div class="g"><h3>Result</h3><p>Team Go Dang was one of 24 teams that <b>reached the national final</b>.</p></div><div class="fig-row" style="grid-template-columns:1.511fr 1.503fr"><figure data-r="1.511"><img class="zoom" src="../assets/media/activities/tpa2024-prep.jpg" alt="Getting the robot ready before a match" loading="lazy"><figcaption>Getting the robot ready before a match</figcaption></figure><figure data-r="1.503"><img class="zoom" src="../assets/media/activities/tpa2024-robot.jpg" alt="Setting the robot on the field" loading="lazy"><figcaption>Setting the robot on the field</figcaption></figure></div><div class="fig-row" style="grid-template-columns:1.579fr 1.483fr"><figure data-r="1.579"><img class="zoom" src="../assets/media/activities/tpa2024-close.jpg" alt="The team&#39;s robot up close" loading="lazy"><figcaption>The team&#39;s robot up close</figcaption></figure><figure data-r="1.483"><img class="zoom" src="../assets/media/activities/tpa2024-field.jpg" alt="Robots on the Harvest Day field" loading="lazy"><figcaption>Robots on the Harvest Day field</figcaption></figure></div><div class="fig-row" style="grid-template-columns:1.778fr 1.778fr"><figure data-r="1.778"><video src="../assets/media/activities/tpa2024-silo.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>Tuning how the autonomous robot stores grain in a silo</figcaption></figure><figure data-r="1.778"><video src="../assets/media/activities/tpa2024-plant.mp4" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>Planting seedlings in practice, at 2x speed</figcaption></figure></div></div></section>
+<section class="d-sec reveal lb" id="jinpao"><p class="code">July 2023 – January 2024</p><div class="r"><h2>Jinpao Automation Contest 2023</h2><div class="g"><h3>The Game</h3><p>The second Jinpao Automation Contest was about <b>automatic material handling in a factory</b>, under the theme of transportation, logistics and storage.</p><ul><li>In each match of <b>at most 3 minutes</b>, a green team and a blue team each ran one <b>fully autonomous transport robot</b> in a mock factory.</li><li>The robot <b>picks up coloured product baskets</b>, <b>places them by colour</b> and <b>plants a flag</b>.</li><li>A team wins by <b>finishing the mission before the other robot</b>, or by scoring more points when time runs out.</li></ul></div><div class="g"><h3>My Role</h3><p>In my first university contest, I <b>wrote the robot&#39;s motion control</b> in the control division, one of the team&#39;s four divisions.</p><ul><li>I implemented a <b>Mecanum wheel kinematic model</b> in Arduino, so the robot can be commanded by its forward, sideways and turning speed.</li><li>I built <b>PID line following</b> in Python on top of the vision team&#39;s camera output, keeping the robot on its path.</li><li>I worked with the ROS division to link the Python side to the Arduino, <b>connecting vision to motion</b>.</li></ul></div><div class="g"><h3>Result</h3><p>The team won an <b>honorable mention among 8 teams</b> and a prize of 10,000 THB.</p></div><div class="fig-row" style="grid-template-columns:1.333fr 1.333fr 1.000fr"><figure data-r="1.333"><img class="zoom" src="../assets/media/activities/jinpao-robot.jpg" alt="The team&#39;s robot" loading="lazy"><figcaption>The team&#39;s robot</figcaption></figure><figure data-r="1.333"><img class="zoom" src="../assets/media/activities/jinpao-award.jpg" alt="The honorable mention award" loading="lazy"><figcaption>The honorable mention award</figcaption></figure><figure data-r="1.000"><img class="zoom" src="../assets/media/activities/jinpao-field.jpg" alt="The contest field" loading="lazy"><figcaption>The contest field</figcaption></figure></div></div></section>
+</main>
+</div>
+<footer>© 2026 Phakin Boonchanachai</footer>
+<script src="../assets/site.js?v=r49"></script>
+<script data-goatcounter="https://pboon09.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
