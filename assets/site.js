@@ -233,9 +233,28 @@ if (back && tocEl) {
   back.innerHTML = '<span class="back-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
   back.lastChild.textContent = /index\.html/.test(back.getAttribute('href')) ? 'Home' : 'OTTO';
   tocEl.prepend(back);
+  // each jump to a section (#figures and so on) adds a history step, so count them
+  // and go back past all of them, landing on the page the visitor came from in one click
+  const steps = () => (history.state && history.state.inPage) || 0;
+  if (!history.state || history.state.inPage === undefined) history.replaceState({ ...(history.state || {}), inPage: 0 }, '');
+  let current = steps();
+  let jumping = false; // set by a click on a link to a section, the only thing that adds a step
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href').length > 1 && a.hash !== location.hash) jumping = true;
+  }, true);
+  addEventListener('hashchange', () => {
+    if (jumping) {
+      jumping = false;
+      current += 1;
+      history.replaceState({ ...(history.state || {}), inPage: current }, '');
+    } else {
+      current = steps(); // the browser's own back or forward
+    }
+  });
   back.addEventListener('click', (e) => {
     const from = document.referrer.split('#')[0].replace(/index\.html$/, '');
-    if (from && from === back.href.split('#')[0].replace(/index\.html$/, '') && history.length > 1) { e.preventDefault(); history.back(); }
+    if (from && from === back.href.split('#')[0].replace(/index\.html$/, '') && history.length > 1) { e.preventDefault(); history.go(-(steps() + 1)); }
   });
   // keep the current section's tab fully in view when the bar is wider than the screen;
   // positions are measured against the row itself, since offsetLeft counts from the sticky bar and overshoots
@@ -410,3 +429,11 @@ if (nameH1 && !still) {
   };
   setTimeout(step, 350);
 }
+// a portrait video keeps the screen upright in full screen on phones
+document.addEventListener('fullscreenchange', () => {
+  const v = document.fullscreenElement;
+  const o = screen.orientation;
+  if (!o || !o.lock) return;
+  if (v && v.tagName === 'VIDEO' && v.videoHeight > v.videoWidth) o.lock('portrait').catch(() => {});
+  else if (!v && o.unlock) o.unlock();
+});

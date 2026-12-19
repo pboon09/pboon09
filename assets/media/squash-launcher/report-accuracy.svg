@@ -1,0 +1,82 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 680 700' font-family='Open Sans, Calibri, Arial, sans-serif'><rect width='100%' height='100%' fill='#fff'/>
+<text x='340' y='34' text-anchor='middle' font-size='19' fill='#595959'>Experiment 3 Accuracy of the squash ball launcher</text>
+<line x1='74' x2='654' y1='636.0' y2='636.0' stroke='#D9D9D9'/>
+<text x='66' y='640.0' text-anchor='end' font-size='12' fill='#595959'>0.000</text>
+<line x1='74' x2='654' y1='572.2' y2='572.2' stroke='#D9D9D9'/>
+<text x='66' y='576.2' text-anchor='end' font-size='12' fill='#595959'>0.050</text>
+<line x1='74' x2='654' y1='508.4' y2='508.4' stroke='#D9D9D9'/>
+<text x='66' y='512.4' text-anchor='end' font-size='12' fill='#595959'>0.100</text>
+<line x1='74' x2='654' y1='444.7' y2='444.7' stroke='#D9D9D9'/>
+<text x='66' y='448.7' text-anchor='end' font-size='12' fill='#595959'>0.150</text>
+<line x1='74' x2='654' y1='380.9' y2='380.9' stroke='#D9D9D9'/>
+<text x='66' y='384.9' text-anchor='end' font-size='12' fill='#595959'>0.200</text>
+<line x1='74' x2='654' y1='317.1' y2='317.1' stroke='#D9D9D9'/>
+<text x='66' y='321.1' text-anchor='end' font-size='12' fill='#595959'>0.250</text>
+<line x1='74' x2='654' y1='253.3' y2='253.3' stroke='#D9D9D9'/>
+<text x='66' y='257.3' text-anchor='end' font-size='12' fill='#595959'>0.300</text>
+<line x1='74' x2='654' y1='189.6' y2='189.6' stroke='#D9D9D9'/>
+<text x='66' y='193.6' text-anchor='end' font-size='12' fill='#595959'>0.350</text>
+<line x1='74' x2='654' y1='125.8' y2='125.8' stroke='#D9D9D9'/>
+<text x='66' y='129.8' text-anchor='end' font-size='12' fill='#595959'>0.400</text>
+<line x1='74' x2='654' y1='62.0' y2='62.0' stroke='#D9D9D9'/>
+<text x='66' y='66.0' text-anchor='end' font-size='12' fill='#595959'>0.450</text>
+<line x1='74.0' x2='74.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='74.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.000</text>
+<line x1='132.0' x2='132.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='132.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.050</text>
+<line x1='190.0' x2='190.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='190.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.100</text>
+<line x1='248.0' x2='248.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='248.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.150</text>
+<line x1='306.0' x2='306.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='306.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.200</text>
+<line x1='364.0' x2='364.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='364.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.250</text>
+<line x1='422.0' x2='422.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='422.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.300</text>
+<line x1='480.0' x2='480.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='480.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.350</text>
+<line x1='538.0' x2='538.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='538.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.400</text>
+<line x1='596.0' x2='596.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='596.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.450</text>
+<line x1='654.0' x2='654.0' y1='62' y2='636' stroke='#D9D9D9'/>
+<text x='654.0' y='654' text-anchor='middle' font-size='12' fill='#595959'>0.500</text>
+<line x1='74' x2='654' y1='636.0' y2='636.0' stroke='#BFBFBF'/>
+<text x='364' y='682' text-anchor='middle' font-size='14' fill='#595959'>z (m)</text>
+<text transform='translate(20 349) rotate(-90)' text-anchor='middle' font-size='14' fill='#595959'>y (m)</text>
+<polygon points='74.0,636.0 364.0,90.1 654.0,636.0' fill='none' stroke='#ED7D31' stroke-width='2'/>
+<ellipse cx='364.0' cy='273.7' rx='82.9' ry='91.2' fill='none' stroke='#000' stroke-width='1.6'/>
+<ellipse cx='222.5' cy='541.6' rx='82.9' ry='91.2' fill='none' stroke='#000' stroke-width='1.6'/>
+<ellipse cx='506.7' cy='541.6' rx='82.9' ry='91.2' fill='none' stroke='#000' stroke-width='1.6'/>
+<circle cx='379.6' cy='262.1' r='5' fill='#4472C4'/>
+<circle cx='355.5' cy='281.1' r='5' fill='#4472C4'/>
+<circle cx='340.0' cy='298.0' r='5' fill='#4472C4'/>
+<circle cx='376.7' cy='274.8' r='5' fill='#4472C4'/>
+<circle cx='354.6' cy='273.7' r='5' fill='#4472C4'/>
+<circle cx='346.9' cy='244.0' r='5' fill='#4472C4'/>
+<circle cx='332.4' cy='277.8' r='5' fill='#4472C4'/>
+<circle cx='371.9' cy='284.4' r='5' fill='#4472C4'/>
+<circle cx='351.6' cy='301.2' r='5' fill='#4472C4'/>
+<circle cx='334.2' cy='311.8' r='5' fill='#4472C4'/>
+<circle cx='258.3' cy='526.0' r='5' fill='#ED7D31'/>
+<circle cx='208.9' cy='533.2' r='5' fill='#ED7D31'/>
+<circle cx='220.6' cy='520.5' r='5' fill='#ED7D31'/>
+<circle cx='223.5' cy='517.3' r='5' fill='#ED7D31'/>
+<circle cx='216.8' cy='483.2' r='5' fill='#ED7D31'/>
+<circle cx='231.2' cy='521.6' r='5' fill='#ED7D31'/>
+<circle cx='207.1' cy='493.8' r='5' fill='#ED7D31'/>
+<circle cx='228.3' cy='529.1' r='5' fill='#ED7D31'/>
+<circle cx='221.5' cy='535.4' r='5' fill='#ED7D31'/>
+<circle cx='217.7' cy='507.7' r='5' fill='#ED7D31'/>
+<circle cx='508.2' cy='489.8' r='5' fill='#A5A5A5'/>
+<circle cx='487.3' cy='542.1' r='5' fill='#A5A5A5'/>
+<circle cx='509.0' cy='539.9' r='5' fill='#A5A5A5'/>
+<circle cx='490.7' cy='521.9' r='5' fill='#A5A5A5'/>
+<circle cx='514.7' cy='489.8' r='5' fill='#A5A5A5'/>
+<circle cx='510.3' cy='512.4' r='5' fill='#A5A5A5'/>
+<circle cx='515.5' cy='545.9' r='5' fill='#A5A5A5'/>
+<circle cx='508.0' cy='523.2' r='5' fill='#A5A5A5'/>
+<circle cx='493.0' cy='502.8' r='5' fill='#A5A5A5'/>
+<circle cx='493.9' cy='531.4' r='5' fill='#A5A5A5'/>
+</svg>
