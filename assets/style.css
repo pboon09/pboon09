@@ -15,7 +15,6 @@
   --body: "Open Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --pad: clamp(18px, 4vw, 40px);
   /* one slanted edge, taken from the logo, shapes buttons, tabs and markers */
-  --slant: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }
 * { box-sizing: border-box; }
 html.smooth { scroll-behavior: smooth; }
@@ -205,10 +204,6 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .tl .what { margin: 0; font-weight: 700; }
 /* FIBOX social links: icon buttons on their own line */
 .tl-social { display: flex; gap: 8px; margin-top: 12px; }
-.tl .work { color: var(--text); border-bottom: 2px solid var(--logo); }
-.tl .work::after { content: "\00a0\203a"; color: var(--logo); display: inline-block; transition: transform .2s; }
-.tl .work:hover { text-decoration: none; color: var(--logo); }
-.tl .work:hover::after { transform: translateX(4px); }
 .tl .sub { margin: 4px 0 0; color: var(--muted); }
 /* ---------- open source ---------- */
 
@@ -494,9 +489,6 @@ main > .figs { margin-bottom: 48px; }
 .d-sec > ul li { margin: 5px 0; }
 .d-sec li::marker { color: var(--logo); }
 .d-sec > h3 { margin-top: 48px; font-size: 24px; line-height: 1.15; }
-.note { margin: 16px 0; padding: 12px 16px; border-left: 6px solid var(--line); background: var(--soft); }
-.res { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.res li { padding: 12px 16px; background: var(--soft); border-left: 6px solid var(--logo); }
 
 /* specification tables: label and value rows */
 table.sys { width: 100%; border-collapse: collapse; }
@@ -594,7 +586,7 @@ figcaption { font-weight: 500; line-height: 1.4; color: var(--text); margin-top:
 .side > .figs + .figs { margin-top: 0; }
 .side .stack { display: grid; gap: 24px; align-content: space-between; }
 .side .stack > .figs { margin-top: 0; }
-.d-sec > :is(.cap, .figs, .fig-row, .side, table, .note), .tab-panel > :is(.cap, .figs, .fig-row, .side, table, .note) { margin-top: var(--blk); }
+.d-sec > :is(.cap, .figs, .fig-row, .side, table), .tab-panel > :is(.cap, .figs, .fig-row, .side, table) { margin-top: var(--blk); }
 .d-sec > :is(table, .figs, .fig-row, .side) + *, .tab-panel > :is(table, .figs, .fig-row, .side) + * { margin-top: var(--blk); }
 .d-sec > :is(h2, h3) + :is(p, table, .cap, .figs, .fig-row, .side), .tab-panel > h3 + :is(p, table, .cap, .figs, .fig-row, .side) { margin-top: 16px; }
 .d-sec > .cap + :is(table, .figs, .fig-row), .tab-panel > .cap + :is(table, .figs, .fig-row) { margin-top: 10px; }

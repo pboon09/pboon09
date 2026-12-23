@@ -80,6 +80,5 @@ h1.pm-head { line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
 
 /* a one-line Canva label never wraps, even where the web font runs wider than Canva's */
 .pm-t.pm-one { white-space: pre; display: flex; }
-.pm-t.pm-center { justify-content: center; }
 .pm-plain p { text-indent: 0; }
 .pm-label.xlong { top: 16px; font-size: 32px; line-height: 46px; }

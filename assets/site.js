@@ -136,7 +136,7 @@ let pmLoad = null;
 pbtn.addEventListener('click', () => {
   pmLoad = pmLoad || Promise.all(['link', 'script'].map((tag) => new Promise((ok, fail) => {
     const n = document.createElement(tag);
-    if (tag === 'link') { n.rel = 'stylesheet'; n.href = assets + 'present.css?v=r6'; } else n.src = assets + 'present.js?v=r7';
+    if (tag === 'link') { n.rel = 'stylesheet'; n.href = assets + 'present.css?v=r7'; } else n.src = assets + 'present.js?v=r7';
     n.onload = ok; n.onerror = fail;
     document.head.append(n);
   })));
