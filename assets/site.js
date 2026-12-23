@@ -151,6 +151,18 @@ const track = document.querySelector('.reel-track');
 if (track && !still) [...track.children].forEach((a) => { const c = a.cloneNode(true); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); track.append(c); });
 if (track && still) track.querySelectorAll('video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 
+// a video marked data-inview plays by itself, muted, while it is on screen, and pauses when it leaves,
+// so it only downloads once someone scrolls to it; a visitor who pauses it is left alone
+if (!still) document.querySelectorAll('video[data-inview]').forEach((v) => {
+  let mine = false, held = false;
+  v.addEventListener('pause', () => { if (!mine && !v.ended) held = true; mine = false; });
+  v.addEventListener('play', () => { held = false; });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!held) v.play().catch(() => {}); }
+    else if (!v.paused) { mine = true; v.pause(); }
+  }, { threshold: 0.4 }).observe(v);
+});
+
 if (!still) document.querySelectorAll('.proj[data-video]').forEach((card) => {
   const thumb = card.querySelector('.thumb');
   let v = null;
@@ -273,40 +285,6 @@ if (back && tocEl) {
   keepTab();
 }
 
-// line icons, drawn for this site on a 24 by 24 grid
-const ICON = {
-  robot: '<rect x="5" y="8" width="14" height="10" rx="2"/><path d="M12 8V4M9 13h.01M15 13h.01M9 21v-3M15 21v-3M2 12v3M22 12v3"/><circle cx="12" cy="3.2" r="1.2"/>',
-  motor: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
-  chip: '<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/>',
-  sensor: '<circle cx="12" cy="12" r="1.6"/><path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 18.7a9.5 9.5 0 0 1 0-13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/>',
-  power: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
-  code: '<path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2.2"/>',
-  pin: '<path d="M12 21.5s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="10" r="2.5"/>',
-  user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
-  link: '<path d="M3.5 8.5h14M14 5l3.5 3.5L14 12M20.5 15.5h-14M10 12l-3.5 3.5L10 19"/>',
-  box: '<path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.2 20.5 7M12 11.2v10"/>',
-  axes: '<path d="M12 12V3.5M12 12l7.5 4.3M12 12l-7.5 4.3M9.5 6 12 3.5 14.5 6M19.2 13.2l.3 3.1-3 .9M4.8 13.2l-.3 3.1 3 .9"/>',
-  cube: '<rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M9 9h6v6H9z"/>',
-};
-const OSS_ICON = [[/micro-ros|nucleo/i, 'chip'], [/pkg|generator/i, 'box'], [/serial/i, 'link'], [/bno|imu/i, 'axes']];
-document.querySelectorAll('.oss li').forEach((li) => {
-  const name = li.querySelector('a').textContent;
-  const span = document.createElement('span');
-  span.className = 'ico';
-  span.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[(OSS_ICON.find(([re]) => re.test(name)) || [0, 'code'])[1]]}</svg>`;
-  li.prepend(span);
-});
-
-// two lists that sit side by side keep their rows level, so the rules between items line up
-const level = () => {
-  const a = [...document.querySelectorAll('#honors .tl')], b = [...document.querySelectorAll('#leadership .tl')];
-  [...a, ...b].forEach((li) => { li.style.minHeight = ''; });
-  if (!a.length || !b.length || a[0].getBoundingClientRect().top !== b[0].getBoundingClientRect().top) return;
-  a.forEach((li, k) => { if (b[k]) { const h = Math.max(li.offsetHeight, b[k].offsetHeight) + 'px'; li.style.minHeight = h; b[k].style.minHeight = h; } });
-};
-if (document.getElementById('honors')) { addEventListener('load', level); addEventListener('resize', level); if (document.fonts) document.fonts.ready.then(level); }
-
 // a result table keeps its cells on one line; one that would then be wider than the page may wrap
 const fitTables = () => document.querySelectorAll('table.sys.data').forEach((t) => {
   if (!t.offsetParent) return;
@@ -317,23 +295,24 @@ addEventListener('load', fitTables);
 addEventListener('resize', fitTables);
 document.addEventListener('click', (e) => { if (e.target.closest('.tabs button')) fitTables(); });
 
-// the back of the photo is a terminal that types its command and prints its message every time it turns into view.
-// A second after the page opens the photo turns over by itself once, and turns back a few seconds after printing;
-// a click flips it at any time, and then it is left alone.
+// the back of the photo is a terminal that types its command and prints its message every time it turns to it.
+// It turns over in step with the name above (see the name below); a click flips it at any time and holds it there a while.
 const term = document.querySelector('.term');
+let flipTo = null; // flipTo(back): turn the photo over, and get how long the terminal takes to print
 if (term && flip && !still) {
   const [cmd, out, prompt] = term.querySelectorAll('.term-body > span');
   const cmdHTML = cmd.innerHTML, cmdText = cmd.textContent.slice(2), lines = out.innerHTML.split('\n');
-  let run = 0, touched = false;
+  const KEY = 40, LINE = 70, START = 650, ENTER = 300; // steady typing, the same every time
+  let run = 0, heldUntil = 0;
   const blank = () => { cmd.innerHTML = '<b>$</b> <span class="t-cursor"></span>'; out.innerHTML = ''; prompt.style.display = 'none'; };
-  const play = (done) => {
+  const play = () => {
     const id = ++run; // a newer flip cancels whatever is still typing
     blank();
     let i = 0;
     const type = () => {
       if (id !== run) return;
       cmd.innerHTML = '<b>$</b> ' + cmdText.slice(0, ++i) + '<span class="t-cursor"></span>';
-      if (i < cmdText.length) return setTimeout(type, 25 + Math.random() * 35);
+      if (i < cmdText.length) return setTimeout(type, KEY);
       setTimeout(() => {
         if (id !== run) return;
         cmd.innerHTML = cmdHTML;
@@ -341,31 +320,31 @@ if (term && flip && !still) {
         const print = () => {
           if (id !== run) return;
           out.innerHTML = lines.slice(0, ++k).join('\n') + (k < lines.length ? '\n' : '');
-          if (k < lines.length) setTimeout(print, 70);
-          else { prompt.style.display = ''; if (done) done(); }
+          if (k < lines.length) setTimeout(print, LINE);
+          else prompt.style.display = '';
         };
         print();
-      }, 300);
+      }, ENTER);
     };
-    setTimeout(type, 650);
+    setTimeout(type, START);
   };
   blank();
   flip.addEventListener('click', () => {
-    touched = true;
+    heldUntil = Date.now() + 15000;
     if (flip.getAttribute('aria-pressed') === 'true') play();
     else run++; // stop typing on the hidden side
   });
-  // only when the photo is on screen at load, so a visitor who lands lower down is not surprised by it
-  addEventListener('load', () => setTimeout(() => {
-    const r = flip.getBoundingClientRect();
-    if (touched || r.bottom < 0 || r.top > innerHeight) return;
-    flip.setAttribute('aria-pressed', 'true');
-    play(() => setTimeout(() => { if (!touched) flip.setAttribute('aria-pressed', 'false'); }, 6000));
-  }, 1200));
+  const PRINT_MS = START + cmdText.length * KEY + ENTER + lines.length * LINE;
+  flipTo = (back) => {
+    if (Date.now() < heldUntil) return PRINT_MS; // a visitor flipped it, so leave it where they put it
+    flip.setAttribute('aria-pressed', String(back));
+    if (back) play(); else run++;
+    return PRINT_MS;
+  };
 }
 // cards lean a few degrees toward the pointer (mouse only, and not when motion is reduced)
-if (!still && !noHover) document.querySelectorAll('.proj, .oss-shot').forEach((card) => {
-  const face = card.classList.contains('oss-shot') ? card : card.querySelector('.thumb');
+if (!still && !noHover) document.querySelectorAll('.proj').forEach((card) => {
+  const face = card.querySelector('.thumb');
   if (!face) return;
   card.addEventListener('mousemove', (e) => {
     const r = face.getBoundingClientRect();
@@ -408,7 +387,9 @@ if (lt) {
   setInterval(tick, 15000);
 }
 
-// hero name types itself out once on load; every letter keeps its place, so nothing below moves
+// hero name types itself out, then the photo turns to its terminal, which prints; a few seconds later the photo turns
+// back as the name is erased, and it all starts again. The steps are always the same length, so the two stay in step.
+// Every letter keeps its place, so nothing below moves.
 const nameH1 = document.querySelector('.hero h1, #about h1');
 if (nameH1 && !still) {
   const letters = [];
@@ -417,17 +398,28 @@ if (nameH1 && !still) {
     s.textContent = '';
     for (const ch of txt) { const i = document.createElement('i'); i.className = 'nl'; i.textContent = ch; s.appendChild(i); letters.push(i); }
   });
+  nameH1.setAttribute('aria-label', [...nameH1.querySelectorAll('span')].map((s) => s.textContent).join(' '));
   nameH1.classList.add('typing');
+  const first = nameH1.querySelector('span').textContent.length;
   let k = 0;
-  const step = () => {
-    if (k) letters[k - 1].classList.remove('caret');
-    if (k >= letters.length) { letters[k - 1].classList.add('caret'); setTimeout(() => { letters[k - 1].classList.remove('caret'); nameH1.classList.remove('typing'); }, 1600); return; }
-    letters[k].classList.add('on', 'caret');
-    k++;
+  const caret = () => { letters.forEach((l) => l.classList.remove('caret')); if (k) letters[k - 1].classList.add('caret'); };
+  const type = () => {
+    if (k >= letters.length) {
+      // the name is done: the photo turns to the terminal, and the name waits until it has printed and been read
+      const print = flipTo ? flipTo(true) : 0;
+      return setTimeout(erase, print + 3000);
+    }
+    letters[k++].classList.add('on'); caret();
     // a short pause between the two words, like a real typist
-    setTimeout(step, k === nameH1.querySelector('span').textContent.length ? 260 : 70);
+    setTimeout(type, k === first ? 260 : 70);
   };
-  setTimeout(step, 350);
+  const erase = () => {
+    if (k === letters.length && flipTo) flipTo(false); // the photo turns back as the name starts to go
+    if (!k) return setTimeout(type, 700);
+    letters[--k].classList.remove('on'); caret();
+    setTimeout(erase, 35);
+  };
+  setTimeout(type, 350);
 }
 // a portrait video keeps the screen upright in full screen on phones
 document.addEventListener('fullscreenchange', () => {
@@ -439,11 +431,13 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 // Contact: a parade of robots crosses the free space beside the text, each moving its own way.
+// On a narrow screen, where there is no room beside the text, it crosses a strip under the button instead.
 // Hearts pop up over them now and then, and one jumps for joy under the mouse.
 (() => {
   const pd = document.querySelector('.parade');
   if (!pd) return;
   const box = pd.parentElement;
+  box.append(pd); // after the button, for the strip on narrow screens
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const eyes = (pts) => pts.map(([x, y]) => `<circle class="dk pb-eye" cx="${x}" cy="${y}" r="2"/>`).join('');
   const wheel = (x, y, r) => `<g transform="translate(${x} ${y})"><g class="pb-wheel"><circle class="dk" r="${r}"/><path d="M${-r * .6} 0H${r * .6}M0 ${-r * .6}V${r * .6}" stroke="#9a8f84" stroke-width="2" stroke-linecap="round"/><circle class="or" r="${r * .28}"/></g></g>`;
@@ -543,10 +537,11 @@ document.addEventListener('fullscreenchange', () => {
       for (const q of r.getClientRects()) right = Math.max(right, q.right);
     }
     const left = right - box.getBoundingClientRect().left + 40, free = box.clientWidth - left;
-    if (free < 240) { pd.style.display = 'none'; W = 0; return; }
-    pd.style.display = 'block'; pd.style.left = left + 'px'; pd.style.width = free + 'px';
-    const h = box.clientHeight + 24; pd.style.height = h + 'px';
-    if (Math.abs(free - W) > 2 || Math.abs(h - H) > 2) { W = free; H = h; start(); }
+    const side = free >= 240;
+    pd.classList.toggle('below', !side);
+    const w = side ? free : box.clientWidth, h = side ? box.clientHeight + 24 : 165;
+    pd.style.display = 'block'; pd.style.left = side ? left + 'px' : ''; pd.style.width = w + 'px'; pd.style.height = h + 'px';
+    if (Math.abs(w - W) > 2 || Math.abs(h - H) > 2) { W = w; H = h; start(); }
   };
   new ResizeObserver(place).observe(box);
   if (document.fonts) document.fonts.ready.then(place);

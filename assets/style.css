@@ -211,14 +211,6 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .tl .work:hover::after { transform: translateX(4px); }
 .tl .sub { margin: 4px 0 0; color: var(--muted); }
 /* ---------- open source ---------- */
-.oss { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.oss li { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; align-items: start; background: var(--soft); padding: 20px 22px; }
-.oss .ico { grid-row: 1 / span 2; }
-.oss a { font: 700 24px/1.2 var(--head); color: var(--text); overflow-wrap: anywhere; }
-
-.oss a:hover { color: var(--logo); text-decoration: none; }
-.oss br { display: none; }
-.oss li > span:not(.ico) { display: block; margin-top: 6px; color: var(--muted); line-height: 1.5; }
 
 /* ---------- teaching: one card per course ---------- */
 .sec-intro { margin: -8px 0 28px; }
@@ -237,8 +229,6 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .teach-card:hover .teach-btn { background: var(--link); }
 .teach-card:hover .teach-btn svg { transform: translateX(4px); }
 @media (max-width: 760px) { .teach-card { flex-direction: column; align-items: flex-start; } }
-.more-link { font-weight: 700; white-space: nowrap; }
-.more-link::after { content: "\00a0\203a"; }
 /* robot contests under Leadership & Activities reuse the teaching card and course cards */
 .contests { margin-top: 40px; }
 .courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
@@ -297,6 +287,7 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 /* beside the contact text: a parade of robots crosses the free space; the script sets its size and moves them */
 .contact-text { position: relative; }
 .parade { position: absolute; top: -12px; left: 100%; display: none; pointer-events: none; overflow: hidden; }
+.parade.below { position: relative; top: auto; left: auto; margin-top: 22px; }
 .pb-ground { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: var(--line); }
 .pb-track { position: absolute; left: 0; bottom: 9px; z-index: 2; }
 .pb { position: absolute; left: 0; bottom: 0; pointer-events: auto; cursor: pointer; }
@@ -424,11 +415,21 @@ h1 .nl.caret { box-shadow: 3px 0 0 var(--logo); animation: name-blink .9s steps(
 
 /* ---------- open source: a compact table, one row per repository, grouped by kind ---------- */
 .oss-groups { display: grid; gap: 22px; }
+/* the featured project at the top of Open Source: its promo video beside a short summary and its two links */
+.oss-feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; padding: clamp(18px, 2.6vw, 28px); background: var(--soft); border-left: 6px solid var(--logo); }
+.oss-feature video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); background: #fff; }
+.oss-feat-tag { display: flex; align-items: center; gap: 14px; margin: 0 0 6px; font: 800 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--logo); }
+.oss-feat-tag .oss-lang { letter-spacing: 0; text-transform: none; }
+.oss-feature h3 { margin: 0 0 10px; font: 800 clamp(22px, 2.4vw, 28px)/1.2 var(--head); color: var(--text); }
+.oss-feature p { margin: 0 0 10px; line-height: 1.55; }
+.oss-feature .oss-btns { margin-top: 16px; flex-wrap: wrap; }
+.oss-feature .oss-btns a { padding: 6px 16px; font-size: 14px; }
+@media (max-width: 860px) { .oss-feature { grid-template-columns: 1fr; } .oss-feature { border-left-width: 4px; } }
 /* each kind of repository sits in its own panel with an orange edge, so the three groups read as separate blocks */
 .oss-group { padding: 6px 22px 10px; background: var(--soft); border-left: 6px solid var(--logo); }
 .oss-group .oss-row:last-child { border-bottom: 0; }
 .oss-cat { display: flex; align-items: center; gap: 14px; margin: 0; padding: 16px 0 14px; font: 800 22px/1.2 var(--head); color: var(--text); border-bottom: 2px solid var(--logo); }
-@media (max-width: 640px) { .oss-group { padding: 4px 12px 6px; border-left-width: 4px; } .oss-cat { font-size: 19px; } .oss-group .oss-row { grid-template-columns: minmax(0, 1fr) 20px; padding: 12px 2px; } .oss-group .oss-name { font-size: 15.5px; } .oss-group .oss-lang { grid-column: 1; grid-row: 3; margin-top: 4px; } .oss-group .oss-two { grid-template-columns: minmax(0, 1fr); } .oss-group .oss-two .oss-btns { grid-row: 4; } }
+@media (max-width: 640px) { .oss-group { padding: 4px 12px 6px; border-left-width: 4px; } .oss-cat { font-size: 19px; } .oss-group .oss-row { grid-template-columns: minmax(0, 1fr) 20px; padding: 12px 2px; } .oss-group .oss-name { font-size: 15.5px; } .oss-group .oss-lang { grid-column: 1; grid-row: 3; margin-top: 4px; } }
 .oss-cat .ico { width: 36px; height: 36px; flex: none; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 .oss-cat .ico svg { width: 19px; height: 19px; }
 .oss-row { position: relative; display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr) 110px 64px 24px; align-items: center; gap: 18px; padding: 13px 10px; border-bottom: 1px solid var(--line); transition: background .15s; }
@@ -440,17 +441,12 @@ h1 .nl.caret { box-shadow: 3px 0 0 var(--logo); animation: name-blink .9s steps(
 .oss-desc { font-size: 15px; line-height: 1.45; color: var(--muted); }
 .oss-lang { display: inline-flex; align-items: center; gap: 7px; font: 600 14px var(--body); color: var(--muted); grid-column: 3; }
 .oss-lang::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
-/* a row with two destinations has no row-wide link, only two separate buttons, so neither is clicked by mistake */
-.oss-two { grid-template-columns: minmax(0, 290px) minmax(0, 1fr) 110px auto; }
-.oss-btns { grid-column: 4; display: flex; gap: 8px; }
+.oss-btns { display: flex; gap: 8px; }
 .oss-btns a { padding: 3px 12px; border: 1.5px solid var(--line); border-radius: 999px; font: 700 13px var(--body); color: var(--text); white-space: nowrap; }
 .oss-btns a::after { content: "\00a0\2197"; color: var(--logo); }
 .oss-btns a.app { border-color: var(--logo); color: var(--link); }
 .oss-btns a:hover { background: var(--logo); border-color: var(--logo); color: #fff; text-decoration: none; }
 .oss-btns a:hover::after { color: #fff; }
-.oss-two:hover .oss-name { color: var(--text); }
-.oss-two .oss-name::after { content: none; } /* no row-wide overlay here, or it would sit over the two buttons */
-.oss-btns a { position: relative; z-index: 1; }
 .oss-go { grid-column: 5; color: var(--logo); font-weight: 800; transition: transform .2s; }
 .oss-row:hover .oss-go { transform: translate(2px, -2px); }
 @media (max-width: 860px) {
@@ -459,8 +455,6 @@ h1 .nl.caret { box-shadow: 3px 0 0 var(--logo); animation: name-blink .9s steps(
   .oss-desc { grid-column: 1 / -1; grid-row: 2; }
   .oss-lang { grid-column: 2; grid-row: 1; }
     .oss-go { grid-column: 3; grid-row: 1; }
-  .oss-two { grid-template-columns: minmax(0, 1fr) auto; }
-  .oss-btns { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
 }
 footer { margin-top: clamp(64px, 8vw, 120px); padding: 32px var(--pad) 36px; text-align: center; background: var(--soft); color: var(--muted); font: 400 16px var(--body); border-top: 8px solid var(--logo); }
 
@@ -500,12 +494,7 @@ main > .figs { margin-bottom: 48px; }
 .d-sec > ul li { margin: 5px 0; }
 .d-sec li::marker { color: var(--logo); }
 .d-sec > h3 { margin-top: 48px; font-size: 24px; line-height: 1.15; }
-.d-lead { font-size: 21px; line-height: 1.5; }
-.callout { padding: 16px 20px; border-left: 6px solid var(--logo); background: var(--soft); }
 .note { margin: 16px 0; padding: 12px 16px; border-left: 6px solid var(--line); background: var(--soft); }
-.d-list { margin: 0; padding-left: 22px; }
-.d-list li { margin: 8px 0; }
-.eq { text-align: center; margin: 14px 0; overflow-x: auto; }
 .res { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .res li { padding: 12px 16px; background: var(--soft); border-left: 6px solid var(--logo); }
 
@@ -525,7 +514,7 @@ table.sys:not(.data) th { width: 28%; padding-right: 20px; font-weight: 700; col
 .sys.data th { font: 700 18px/1.35 var(--body); border-bottom: 1px solid var(--muted); }
 .sys.data td:first-child { font-weight: 600; }
 /* a row label and a number stay on one line; site.js lets a table wrap again only if it would not fit */
-.sys.data:not(.wrap):not(.prose) td:first-child, .sys.data:not(.wrap):not(.prose) td:not(:has(br, a)) { white-space: nowrap; }
+.sys.data:not(.wrap) td:first-child, .sys.data:not(.wrap) td:not(:has(br, a)) { white-space: nowrap; }
 .sys.data td b { color: #006f1a; font-weight: 800; }
 .sys.data td:has(> b) { background: #dbe7d2; }
 .sys.data td .fail { color: #d00000; font-weight: 800; }
@@ -576,8 +565,6 @@ figcaption { font-weight: 500; line-height: 1.4; color: var(--text); margin-top:
 .clips { display: grid; gap: 20px; }
 .clips video { width: 100%; height: auto; display: block; }
 .short { margin: 0; }
-.media-top.pair { grid-template-columns: minmax(0, 16fr) minmax(0, 5.06fr); align-items: start; }
-.media-top.pair .short figcaption { display: none; }
 .media-top .short { width: min(100%, 320px); margin: 0 auto; }
 .about-split { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: start; }
 .side-short { position: static; }
@@ -598,7 +585,6 @@ figcaption { font-weight: 500; line-height: 1.4; color: var(--text); margin-top:
 .figs figure.sm { max-width: 560px; margin-left: auto; margin-right: auto; }
 .figs figure.diagram img { box-sizing: border-box; background: #fff; padding: clamp(14px, 3.5%, 40px); border: 1px solid var(--line); }
 /* upright clips keep a phone-like width */
-figure.tall { max-width: 340px; margin-left: auto; margin-right: auto; }
 .fig-row.narrow { max-width: 700px; margin-left: auto; margin-right: auto; }
 .step figure video, .step figure img { width: 100%; height: auto; display: block; }
 .vgrid { grid-template-columns: 1fr 1fr !important; margin-bottom: 8px; }
@@ -608,7 +594,7 @@ figure.tall { max-width: 340px; margin-left: auto; margin-right: auto; }
 .side > .figs + .figs { margin-top: 0; }
 .side .stack { display: grid; gap: 24px; align-content: space-between; }
 .side .stack > .figs { margin-top: 0; }
-.d-sec > :is(.cap, .figs, .fig-row, .side, table, .eq, .note), .tab-panel > :is(.cap, .figs, .fig-row, .side, table, .eq, .note) { margin-top: var(--blk); }
+.d-sec > :is(.cap, .figs, .fig-row, .side, table, .note), .tab-panel > :is(.cap, .figs, .fig-row, .side, table, .note) { margin-top: var(--blk); }
 .d-sec > :is(table, .figs, .fig-row, .side) + *, .tab-panel > :is(table, .figs, .fig-row, .side) + * { margin-top: var(--blk); }
 .d-sec > :is(h2, h3) + :is(p, table, .cap, .figs, .fig-row, .side), .tab-panel > h3 + :is(p, table, .cap, .figs, .fig-row, .side) { margin-top: 16px; }
 .d-sec > .cap + :is(table, .figs, .fig-row), .tab-panel > .cap + :is(table, .figs, .fig-row) { margin-top: 10px; }
@@ -647,9 +633,8 @@ img.zoom { cursor: zoom-in; }
   .step-nav { flex-direction: row; overflow-x: auto; gap: 0; scrollbar-width: none; }
   .step-nav button { flex: none; padding: 12px 16px; border-bottom: 0; }
   .step-nav button.on { padding-left: 16px; box-shadow: inset 0 -5px 0 var(--logo); }
-  .side, .about-split, .media-top.pair { grid-template-columns: 1fr; }
+  .side, .about-split { grid-template-columns: 1fr; }
   .side-short { position: static; width: min(100%, 320px); margin: 0 auto 28px; }
-  .oss { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   body { font-size: 18px; }
@@ -674,11 +659,10 @@ img.zoom { cursor: zoom-in; }
   .role, .btns a, .present-btn, .back, .toc ol a, .tabs button, .status, .ic.ieee,
   .authors, .edu .years, .proj .affil, .proj .date, .proj p, .tl .when, .d-affil, .d-date, footer { font-size: 14px; }
   .sec-head h2, .d-sec > h2 { font-size: 21px; }
-  .edu h3, .pub h3, .proj h3, .d-sec .proj h3, .tl h3, .oss a, .d-sec > h3, .step h3, .edu .extra { font-size: 19px; }
+  .edu h3, .pub h3, .proj h3, .d-sec .proj h3, .tl h3, .d-sec > h3, .step h3, .edu .extra { font-size: 19px; }
   .edu .extra { white-space: normal; }
   .venue { font-size: 30px; }
   .band h1 { font-size: 30px; line-height: 1.05; }
-  .d-lead { font-size: 17px; }
   .sys.data, .sys.data th { font-size: 14px; }
   .sys.data th, .sys.data td { padding: 9px 10px; }
   table.sys:not(.data) th { width: 34%; padding-right: 12px; }
