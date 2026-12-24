@@ -94,6 +94,7 @@ header.top nav a.active { color: var(--logo); }
 .links a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--text); border: 1px solid var(--line); transition: color .15s, background .15s, border-color .15s; }
 .links a:hover { background: var(--logo); border-color: var(--logo); color: #fff; }
 .links svg { width: 19px; height: 19px; fill: currentColor; }
+@media (max-width: 480px) { .links { flex-wrap: nowrap; } .links a { flex: 0 1 44px; width: auto; min-width: 0; } }
 .photo-flip { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1200px; }
 .photo-flip::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; background: var(--logo); }
 .flip-inner { position: absolute; inset: 0; display: block; transform-style: preserve-3d; transition: transform .7s; }
@@ -163,6 +164,8 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .ic:hover { color: #fff; background: var(--logo); border-color: var(--logo); text-decoration: none; }
 .ic.ieee { padding: 0 12px; font-weight: 800; font-size: 16px; color: #00629b; border-color: #00629b; }
 .ic.ieee:hover { background: #00629b; color: #fff; }
+.ic.cert { padding: 0 12px; font-weight: 800; font-size: 16px; color: var(--link); border-color: var(--logo); }
+.ic.cert:hover { color: #fff; background: var(--link); border-color: var(--link); }
 
 /* ---------- projects: two large cards per row; the picture gives way to a clip on hover ---------- */
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 32px; }
@@ -337,11 +340,11 @@ section { padding: clamp(56px, 7vw, 104px) 0 0; }
 .contact-lead b { color: var(--logo); font-weight: 700; }
 .contact .btns { margin-top: 18px; }
 .contact .btns a { overflow-wrap: anywhere; }
-.contact-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--logo); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 56px); }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--logo); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(370px, 40%)), 1fr)); column-gap: clamp(24px, 4vw, 56px); }
 .contact-list .ci { width: 20px; height: 20px; flex: none; fill: currentColor; color: var(--logo); }
 .mail-btn { display: inline-flex; align-items: center; gap: 10px; }
 .mail-btn svg { width: 18px; height: 18px; flex: none; }
-.contact-list a { display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 600; transition: color .15s, padding .15s; }
+.contact-list a { white-space: nowrap; display: flex; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--text); font-weight: 600; transition: color .15s, padding .15s; }
 .contact-list a span { font-weight: 700; color: var(--link); margin-right: auto; }
 .contact-list a::after { content: "\203a"; color: var(--logo); font-weight: 800; }
 .contact-list a:hover { color: var(--logo); text-decoration: none; padding-left: 10px; }
@@ -591,7 +594,7 @@ figcaption { font-weight: 500; line-height: 1.4; color: var(--text); margin-top:
 .d-sec > :is(h2, h3) + :is(p, table, .cap, .figs, .fig-row, .side), .tab-panel > h3 + :is(p, table, .cap, .figs, .fig-row, .side) { margin-top: 16px; }
 .d-sec > .cap + :is(table, .figs, .fig-row), .tab-panel > .cap + :is(table, .figs, .fig-row) { margin-top: 10px; }
 
-img.zoom { cursor: zoom-in; }
+.zoom { cursor: zoom-in; }
 .lightbox { position: fixed; inset: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 96%, transparent); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .lightbox.on { opacity: 1; visibility: visible; }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; background: #fff; cursor: zoom-in; }
@@ -648,7 +651,7 @@ img.zoom { cursor: zoom-in; }
   body { font-size: 16px; line-height: 1.65; }
   .hero h1 { font-size: 10.9vw; }
   .hero .lead { font-size: 21px; }
-  .role, .btns a, .present-btn, .back, .toc ol a, .tabs button, .status, .ic.ieee,
+  .role, .btns a, .present-btn, .back, .toc ol a, .tabs button, .status, .ic.ieee, .ic.cert,
   .authors, .edu .years, .proj .affil, .proj .date, .proj p, .tl .when, .d-affil, .d-date, footer { font-size: 14px; }
   .sec-head h2, .d-sec > h2 { font-size: 21px; }
   .edu h3, .pub h3, .proj h3, .d-sec .proj h3, .tl h3, .d-sec > h3, .step h3, .edu .extra { font-size: 19px; }

@@ -38,7 +38,7 @@ links.forEach((a) => a.addEventListener('click', () => {
   btn.setAttribute('aria-expanded', false);
 }));
 
-const zoomable = document.querySelectorAll('img.zoom');
+const zoomable = document.querySelectorAll('.zoom');
 if (zoomable.length) {
   const box = document.createElement('div');
   box.className = 'lightbox';
@@ -56,9 +56,10 @@ if (zoomable.length) {
   };
   big.addEventListener('load', () => { if (!box.classList.contains('zoomed')) fit(); });
   addEventListener('resize', () => { if (box.classList.contains('on') && !box.classList.contains('zoomed')) fit(); });
-  zoomable.forEach((img) => img.addEventListener('click', () => {
-    big.src = img.src;
-    big.alt = img.alt;
+  zoomable.forEach((img) => img.addEventListener('click', (e) => {
+    e.preventDefault();
+    big.src = img.src || img.href;
+    big.alt = img.alt || img.title;
     box.classList.remove('zoomed');
     if (big.complete && big.naturalWidth) fit();
     box.classList.add('on');
