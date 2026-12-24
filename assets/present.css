@@ -1,84 +1,222 @@
-/* Presentation mode. The stage is a fixed 1920x1080 canvas scaled to the screen by present.js.
-   Positions and sizes of the frame come from the owner's Canva deck. */
+/* Presentation mode. The stage is a fixed 1920x1080 canvas scaled to the screen by present.js. */
 html.pm-on { overflow: hidden; }
 html.pm-on body > :not(.pm):not(dialog) { display: none; }
 
 .pm-lock { border: 0; padding: 36px; width: min(400px, 92vw); background: var(--tile); color: var(--text); border-top: 10px solid var(--logo); }
 .pm-lock::backdrop { background: color-mix(in srgb, var(--bg) 88%, transparent); }
 .pm-lock h2 { margin: 0 0 20px; font: 700 30px/1 var(--head); letter-spacing: -.02em; }
-.pm-lock input { width: 100%; padding: 13px 14px; font: 600 17px var(--body); border: 2px solid var(--line); border-radius: 0; background: #fff; color: var(--text); }
-.pm-lock input:focus { outline: 0; border-color: var(--logo); }
+.pm-pass { position: relative; }
+.pm-pass input { width: 100%; padding: 13px 52px 13px 14px; font: 600 17px var(--body); border: 2px solid var(--line); border-radius: 0; background: #fff; color: var(--text); }
+.pm-pass input:focus { outline: 0; border-color: var(--logo); }
+.pm-lock .pm-eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; padding: 10px; background: none; color: var(--muted); }
+.pm-eye svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pm-eye[aria-pressed="true"] .pm-slash { display: none; }
+.pm-lock .pm-eye:hover { color: var(--logo); }
+.pm-keep { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font-size: 16px; cursor: pointer; }
+.pm-keep input { width: 20px; height: 20px; margin: 0; accent-color: var(--logo); cursor: pointer; }
 .pm-err { min-height: 22px; margin: 8px 0 10px; color: #b3261e; font-size: 15px; font-weight: 600; }
 .pm-lock-btns { display: flex; justify-content: flex-end; gap: 4px; }
 .pm-lock button { font: 700 15px var(--body); padding: 12px 28px; border: 0; background: var(--soft); color: var(--text); cursor: pointer; border-radius: 8px; }
 .pm-lock .pm-go { background: var(--logo); color: #fff; }
 .pm-lock button:disabled { opacity: .5; cursor: wait; }
 
-.pm { position: fixed; inset: 0; z-index: 100; background: #fff; overflow: hidden; }
+.pm { position: fixed; inset: 0; z-index: 100; background: #0f0d0c; overflow: hidden; }
 .pm-stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: #fff; color: #291b25; overflow: hidden; font-family: var(--body); }
 .pm-loading { margin: 500px 0 0; text-align: center; font: 700 44px var(--head); color: var(--muted); }
 .pm-blank .pm-stage { visibility: hidden; }
+.pm-stage:has(.tk.on) { overflow: visible; }
 
 .pm-slide { position: absolute; inset: 0; display: none; }
-.pm-slide.on { display: block; animation: pm-in .3s ease; }
-@keyframes pm-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pm-slide.on { animation: none; } }
-.pm-el { position: absolute; margin: 0; }
-
-/* frame: two slanted bands top left, one along the bottom */
-.pm-ch { position: absolute; inset: 0; }
-.pm-ch-light { background: #ffad57; clip-path: polygon(0 0, 1145.9px 0, 1101.9px 44px, 0 44px); }
-.pm-ch-dark { background: #e17400; clip-path: polygon(0 0, 948.4px 0, 860.3px 88.1px, 0 88.1px); }
-.pm-short .pm-ch-dark { clip-path: polygon(0 0, 920.1px 0, 860.3px 59.8px, 0 59.8px); }
-.pm-ch-band { background: #e17400; clip-path: polygon(581.9px 1037.5px, 1920px 1037.5px, 1920px 1080px, 500.9px 1080px); }
-.pm-label { position: absolute; left: 16.8px; top: 4.7px; margin: 0; color: #fcfcfd; font: 800 53.3px/74px var(--body); white-space: nowrap; }
-.pm-label.long { top: 11px; font-size: 40px; line-height: 56px; }
-.pm-count { position: absolute; left: 1790px; top: 969px; width: 60px; margin: 0; text-align: center; font: 400 26.7px/37px var(--body); }
+.pm-slide.on { display: block; }
 .pm-clock { position: absolute; right: 150px; bottom: 60px; font: 600 26px var(--body); color: var(--muted); }
 
-.pm-h, .pm-head { font-family: var(--head); font-weight: 700; color: #000; }
-.pm-h { text-align: center; line-height: 1.12; letter-spacing: -.03em; white-space: nowrap; }
-h1.pm-head { line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
-.pm-t { white-space: pre-wrap; }
-.pm-t.pm-b { font-weight: 700; }
-.pm-t.pm-head { letter-spacing: 0; white-space: nowrap; }
-
-.pm-frame { overflow: hidden; }
-.pm-frame img, .pm-frame video { position: absolute; max-width: none; display: block; object-fit: cover; }
-.pm-zoom { cursor: zoom-in; }
-.pm-frame.big { left: 0 !important; top: 0 !important; width: 1920px !important; height: 1080px !important; z-index: 9; background: #fff; cursor: zoom-out; }
-.pm-frame.big img, .pm-frame.big video { left: 40px !important; top: 40px !important; width: 1840px !important; height: 1000px !important; object-fit: contain; transform: none !important; }
-
-/* website text inside a Canva text box */
-.pm-region { --k: 1; overflow: hidden; font-size: calc(29.3px * var(--k)); line-height: 1.4; letter-spacing: .06em; }
-.pm-region p { margin: 0 0 .45em; text-indent: 2.4em; }
-.pm-region p:last-child { margin-bottom: 0; }
-.pm-region b { font-weight: 700; }
-.pm-facts { font-size: calc(26.7px * var(--k)); line-height: 1.5; letter-spacing: 0; }
-.pm-facts p { text-indent: 0; margin-bottom: .9em; }
-.pm-facts ul { margin: -.8em 0 .9em; padding-left: 1.7em; }
-
-/* collage for pages the Canva deck has no slide for */
-.pm-wall { position: absolute; }
-.pm-fig { position: absolute; margin: 0; }
-.pm-fig img, .pm-fig video { display: block; width: 100%; object-fit: cover; background: #fff; }
-.pm-fig img { box-shadow: 0 0 0 1px #e2dfda; }
-.pm-fig figcaption { height: 44px; margin: 0; padding-top: 6px; font: 400 21.3px/1.2 var(--body); letter-spacing: .04em; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.pm-fig.big { position: fixed; left: 0 !important; top: 0 !important; width: 1920px !important; height: 1080px; z-index: 9; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: zoom-out; }
-.pm-fig.big img, .pm-fig.big video { width: auto; height: auto !important; max-width: 1840px; max-height: 940px; object-fit: contain; }
-.pm-fig.big figcaption { height: auto; font-size: 28px; overflow: visible; }
-
-.pm-ctl { position: absolute; right: 12px; top: 12px; opacity: 0; transition: opacity .2s; }
-.pm:hover .pm-ctl, .pm-ctl:focus-within { opacity: 1; }
-.pm-ctl button { width: 42px; height: 42px; border: 0; background: var(--logo); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
-.pm-over { position: absolute; inset: 0; z-index: 10; display: none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; align-content: start; padding: 70px 32px 32px; background: rgb(255 255 255 / .97); overflow: auto; }
+/* the slide picker, drawn on the same 1920x1080 stage as the slides */
+.pm-over { position: absolute; left: calc(var(--ex, 0px) * -1); right: calc(var(--ex, 0px) * -1); top: calc(var(--ey, 0px) * -1); bottom: calc(var(--ey, 0px) * -1); z-index: 10; display: none; align-content: safe center; justify-content: center; gap: 12px; padding: 14px 0; scrollbar-width: thin; background: var(--bg); color: var(--text); overflow: auto; }
 .pm-over.on { display: grid; }
-.pm-over button { display: flex; gap: 14px; align-items: baseline; text-align: left; padding: 16px 18px; border: 0; background: var(--soft); color: var(--text); font: 700 17px/1.2 var(--head); cursor: pointer; }
-.pm-over button b { color: var(--logo); }
-.pm-over button:hover { background: var(--logo); color: #fff; }
-.pm-over button:hover b { color: #fff; }
+.pm-part { display: grid; grid-template-columns: 200px minmax(0, 1540px); gap: 24px; padding-top: 12px; border-top: 1.5px solid var(--line); }
+.pm-part:first-child { border: 0; }
+.pm-part h3 { margin: 0; font: 700 29px/1.25 var(--head); letter-spacing: 0; color: var(--logo); }
+.pm-part > div { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start; gap: 8px 20px; }
+.pm-over button { padding: 0; border: 0; background: none; color: var(--text); font: 600 17px/1.25 var(--body); letter-spacing: 0; text-align: left; cursor: pointer; }
+.pm-over button span { display: block; padding-top: 4px; }
+.pm-over button b { color: var(--logo); font-weight: 700; }
+.pm-over button img { display: block; width: 100%; aspect-ratio: 16 / 9; box-sizing: border-box; border: 1.5px solid var(--line); }
+.pm-over button.now img { border-color: var(--logo); }
+.pm-over button.now span { font-weight: 700; color: var(--link); }
+.pm-over button:is(:hover, :focus) img { outline: 4px solid var(--logo); }
+.pm-over button:focus { outline: 0; }
+.pm-count { cursor: pointer; }
+.pm-count::before { content: ''; display: inline-block; width: .8em; height: .8em; margin-right: .5em; background: conic-gradient(currentColor 0 0) 0 0 / 40% 40%, conic-gradient(currentColor 0 0) 100% 0 / 40% 40%, conic-gradient(currentColor 0 0) 0 100% / 40% 40%, conic-gradient(currentColor 0 0) 100% 100% / 40% 40%; background-repeat: no-repeat; }
+.pm-still .pm-count::before { visibility: hidden; }
+.pm-still .pm-stage:not(:has(.pm-over.on)), .pm-still .pm-stage:not(:has(.pm-over.on)) * { cursor: none !important; }
+.pm-jump { position: absolute; right: 90px; bottom: 70px; z-index: 11; display: none; padding: 14px 24px; background: #fff; border: 1.5px solid var(--line); font: 600 30px/1.3 var(--body); color: var(--text); }
+.pm-jump.on { display: block; }
+.pm-jump b { margin-right: 8px; color: var(--logo); }
 
-/* a one-line Canva label never wraps, even where the web font runs wider than Canva's */
-.pm-t.pm-one { white-space: pre; display: flex; }
-.pm-plain p { text-indent: 0; }
-.pm-label.xlong { top: 16px; font-size: 32px; line-height: 46px; }
+/* ---------- the talk (assets/deck/talk.html) ----------
+   One template drawn at 1920x1080: ribbon on the left, title and logos on top, pictures on the left, results on the right. */
+.tk { background: var(--bg); color: var(--text); font: 400 27px/1.5 var(--body); }
+.tk > * { position: absolute; }
+.tk :is(h1, h2, h3, p, ul, figure) { margin: 0; }
+.tk :is(img, video, svg) { display: block; max-width: none; }
+/* the ribbon stands at the window's edge; --ex and --ey are the space beside and above the slide */
+.tk .ribbon { left: calc(var(--ex, 0px) * -1); top: calc(var(--ey, 0px) * -1); width: 130px; height: calc(1080px + var(--ey, 0px) * 2); }
+.tk .logos { right: 90px; top: 48px; display: flex; gap: 20px; }
+.tk .logos img { height: 88px; }
+.tk h1 { left: 170px; top: 56px; font: 700 60px/1 var(--head); color: var(--logo); white-space: nowrap; }
+.tk h2 { left: 170px; top: 134px; font: 700 34px/1.2 var(--body); letter-spacing: 0; }
+/* small line icons in front of headings, places and dates */
+.tk .i { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .38em; vertical-align: -.16em; fill: none; stroke: var(--logo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tk h2 span + span { margin-left: 44px; }
+.tk h3 { font: 700 29px/1.3 var(--body); letter-spacing: 0; color: var(--link); }
+.tk .intro { left: 170px; top: 198px; width: 1660px; text-indent: 60px; line-height: 1.55; text-align: justify; }
+.tk ul { padding-left: 30px; }
+.tk li { padding: 6px 0; line-height: 1.42; }
+.tk li::marker { color: var(--logo); }
+.tk table { border-collapse: collapse; font-size: 25px; line-height: 1.3; }
+.tk th { padding: 4px 12px; text-align: left; border-bottom: 2.5px solid var(--text); }
+.tk td { padding: 6px 12px; border-bottom: 1.5px solid var(--line); }
+.tk :is(td, th):first-child { padding-left: 0; }
+.tk .pm-count { left: auto; right: 76px; top: auto; bottom: 10px; width: auto; padding: 12px 14px; font: 700 24px/1.4 var(--body); color: var(--logo); }
+
+.tk .me { left: 166px; top: 190px; width: 700px; height: 700px; }
+.tk .lockup { left: 910px; top: 147px; height: 124px; }
+.tk h1.name { left: 910px; top: 320px; font-size: 72px; }
+.tk .goal { left: 910px; top: 418px; width: 900px; font-size: 28px; line-height: 1.5; }
+.tk .about { left: 910px; top: 532px; width: 920px; font-size: 26px; }
+.tk .about h3 { font-size: 27px; line-height: 1.5; }
+.tk .about ul { padding-left: 42px; margin-bottom: 18px; }
+.tk .about li { padding: 0; line-height: 1.5; }
+
+.tk .main-paper { left: 170px; top: 206px; width: 1660px; display: grid; grid-template-columns: 595px 1fr; gap: 40px; align-items: center; }
+.tk :is(.main-paper, .thesis-papers) video { width: 100%; object-fit: cover; background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .main-paper video { height: 320px; }
+.tk .st { font-weight: 700; color: var(--link); }
+.tk .main-paper h3 { margin: 10px 0 12px; font-size: 42px; line-height: 1.22; color: var(--text); }
+.tk .main-paper .who { margin-bottom: 14px; }
+.tk .main-paper .doi { font-size: 25px; line-height: 1.4; color: var(--muted); }
+.tk .doi b { color: var(--text); }
+.tk .who { font-size: 25px; line-height: 1.4; color: var(--muted); }
+.tk .who b { color: var(--text); }
+/* somersault: the user's own architecture on one slide; the user's own plot, the video and the results on the next */
+.tk h1 .i { display: inline-block; width: 54px; height: 54px; margin: -20px 0 -20px 22px; vertical-align: 13px; }
+/* clips side by side with their names below, sometimes beside a plot */
+.tk .clips { left: 170px; top: 206px; width: 1660px; display: grid; gap: 24px; align-items: start; }
+.tk .clips video { width: 100%; object-fit: cover; background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .clips p { margin-top: 6px; font-size: 24px; line-height: 1.35; text-align: center; }
+/* the one name under every figure, and the results in one line at the bottom of the slide */
+.tk .cap { margin-top: 6px; font: 700 24px/1.35 var(--body); text-align: center; }
+.tk .clips .sum { grid-column: 1 / -1; display: flex; justify-content: center; gap: 60px; margin: 0; padding-top: 12px; white-space: nowrap; border-top: 3px solid var(--logo); font-size: 28px; }
+.tk .arch { left: 170px; top: 344px; width: 1660px; }
+.tk .arch img { width: 1660px; object-fit: contain; }
+.tk .quad { left: 170px; top: 206px; width: 1660px; display: grid; grid-template-columns: 960px 660px; gap: 40px; align-items: start; }
+.tk .quad.low { top: 662px; grid-template-columns: 1fr; }
+.tk .quad video { width: 660px; height: 440px; object-fit: cover; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .quad table { width: 100%; font-size: 28px; }
+.tk .quad th { border-bottom-color: var(--logo); color: var(--link); }
+.tk .quad :is(th, td) { padding: 9px 12px 9px 0; }
+.tk .quad.thin :is(th, td) { padding: 7px 12px 7px 0; }
+.tk .quad td .i { display: inline-block; width: 30px; height: 30px; vertical-align: -6px; margin-right: 14px; }
+.tk .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tk .own { margin: 0 auto; }
+/* every plot and drawing stands on its own white sheet */
+.tk :is(.fig, .sheet, .arch img) { background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .fig { padding: 8px 10px; }
+.tk :is(.sheet, .arch img) { padding: 12px 14px; }
+.tk .fig > div { margin: 0 auto; overflow: hidden; }
+/* thesis overview: one large video with the text beside it, and the five motions below */
+.tk h1 img { display: inline-block; height: 90px; margin: -36px 0 0 24px; vertical-align: -14px; }
+.tk .lead { left: 170px; top: 206px; width: 1660px; height: 460px; display: grid; grid-template-columns: 846px 1fr; gap: 44px; }
+.tk .lead > div { display: flex; flex-direction: column; justify-content: center; }
+.tk .lead p + p { margin-top: 24px; }
+.tk .lead p { font-size: 24px; line-height: 1.55; text-indent: 60px; text-align: justify; }
+.tk :is(.lead, .five) video { width: 100%; object-fit: cover; background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .lead video { height: 460px; }
+/* one color in a paragraph: orange for how it is solved; green and red belong to the results in tables */
+.tk .way { color: var(--link); }
+.tk .five { left: 170px; top: 682px; width: 1660px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 24px; }
+.tk .five h3 { padding-bottom: 4px; border-bottom: 4px solid var(--logo); font-size: 30px; }
+.tk .five video { height: 197px; }
+.tk .five p { font-size: 22px; line-height: 1.3; text-align: center; white-space: nowrap; }
+.tk .five h4 { margin: 6px 0 0; font: 700 22px/1.35 var(--body); letter-spacing: 0; color: var(--text); text-align: center; }
+/* green for what is published, red for what is under review */
+.tk .ok { color: #1f7a3d; }
+.tk .wait { color: #c4281b; }
+.tk :is(h2 span:has(.ok), .ok) .i { stroke: #1f7a3d; }
+.tk :is(h2 span:has(.wait), .wait) .i { stroke: #c4281b; }
+.tk .me-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tk .review-line { left: 170px; top: 540px; }
+.tk .thesis-papers { left: 170px; top: 590px; width: 1660px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.tk .thesis-papers video { height: 248px; }
+.tk .thesis-papers h3 { margin-top: 10px; font-size: 24px; line-height: 1.3; color: var(--text); }
+.tk .thesis-papers .who { margin-top: 4px; font-size: 20px; line-height: 1.35; }
+
+.tk .cols { left: 170px; width: 1660px; display: grid; gap: 26px 30px; }
+.tk .cols .pic { width: 100%; background: #fff; border: 1.5px solid var(--line); overflow: hidden; }
+.tk .cols .pic > * { width: 100%; height: 100%; object-fit: cover; }
+.tk .cols p { line-height: 1.42; }
+
+/* projects: tables, cut-outs and rows of slides 14 to 27 */
+.tk .clips table { width: 100%; font-size: inherit; line-height: 1.3; }
+.tk .clips { font-size: 24px; }
+.tk .clips th { border-bottom-color: var(--logo); color: var(--link); }
+.tk .clips :is(th, td) { padding: 7px 14px 7px 0; vertical-align: middle; }
+.tk .clips img.shot { width: 100%; object-fit: cover; background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .cutout { background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; }
+.tk .clips .mid :is(th, td):not(:first-child) { text-align: center; }
+.tk .clips .pair { width: 540px; height: 617px; padding: 8px 10px; box-sizing: border-box; display: grid; align-content: space-between; }
+.tk .clips .pair > div { position: relative; }
+.tk .clips .pair img { display: block; width: 100%; border: 0; padding: 0; }
+.tk .clips .pair b { position: absolute; right: 18px; bottom: 74px; font-size: 22px; }
+.tk .clips .key { margin: 0; display: flex; gap: 10px; align-items: center; justify-content: center; font-size: 22px; }
+.tk .key i:nth-of-type(2) { margin-left: 22px; }
+.tk .key i { width: 14px; height: 14px; border-radius: 50%; }
+.tk .heat { position: relative; margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 21px; line-height: 1.4; color: var(--muted); }
+.tk .heat i { font-style: normal; }
+.tk .heat span { position: absolute; left: 9px; padding: 0 9px; background: var(--bg); color: var(--text); }
+.tk .heat span:nth-of-type(1) { top: 9px; } .tk .heat span:nth-of-type(2) { top: 232px; }
+.tk .clips .loose :is(th, td) { padding: 10px 18px 10px 0; }
+.tk .clips .tall :is(th, td) { padding: 9px 14px 9px 0; }
+.tk .clips .under { grid-column: 1 / -1; table-layout: fixed; font-size: 27px; }
+.tk .clips .under :is(th, td) { padding: 8px 0; text-align: center; }
+.tk .clips .group :is(th, td) { padding: 9px 12px; text-align: center; }
+.tk .clips .group :is(th, td):first-child:not([colspan]) { text-align: left; }
+.tk .clips .group tr:nth-child(2) th { padding: 3px 12px 8px; text-align: center !important; font-size: 24px; }
+.tk .clips .group tr:first-child th[colspan] { border-bottom: 0; }
+.tk .clips .steps4 { grid-column: 1 / -1; margin-top: 20px; table-layout: fixed; font-size: 26px; }
+.tk .clips .steps4 th:nth-child(-n+3) { width: 424px; } .tk .clips .steps4 :is(th, td) { padding: 9px 14px 9px 0; }
+/* a whole video from the channel; the clip under it shows when there is no internet */
+.tk .go { width: 34px; height: 34px; margin: 180px auto 0; fill: none; stroke: var(--logo); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tk .clips .steps h3 { margin-top: 34px; padding-bottom: 6px; border-bottom: 3px solid var(--logo); font-size: 32px; }
+.tk .clips .steps p { margin-top: 12px; text-align: left; font-size: 27px; line-height: 1.5; }
+.tk .gantt { left: 170px; top: 206px; width: 1660px; display: grid; grid-template-columns: 740px 1fr; }
+.tk .gantt .axis { position: relative; height: 44px; font: 700 26px/1.2 var(--body); color: var(--link); }
+.tk .gantt .axis span { position: absolute; padding-left: 12px; }
+.tk .gantt .job { padding: 19px 24px 19px 0; border-top: 1.5px solid var(--line); font-size: 25px; line-height: 1.4; }
+.tk .gantt .job b { font-size: 29px; }
+.tk .where { color: var(--muted); }
+.tk .gantt .lane { position: relative; border-top: 1.5px solid var(--line); }
+.tk .gantt .year { position: absolute; top: 0; bottom: 0; border-left: 2.5px dashed #cbb9a5; }
+.tk .gantt .lane > i { position: absolute; top: 50%; height: 50px; margin-top: -25px; background: var(--logo); }
+.tk .gantt .lane > i.on { clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
+.tk .gantt .lane > em { position: absolute; top: 50%; margin-top: -18px; font: 700 25px/36px var(--body); color: #fff; text-align: center; white-space: nowrap; }
+.tk .gantt .lane > em.out { color: var(--text); }
+.tk .acts { left: 170px; top: 206px; width: 1660px; display: grid; grid-template-columns: 290px 290px 480px 1fr; gap: 18px 24px; align-items: center; }
+.tk .acts .pic { height: 185px; background: #fff; border: 1.5px solid var(--line); box-sizing: border-box; overflow: hidden; }
+.tk .acts .pic > * { width: 100%; height: 100%; object-fit: cover; }
+.tk .acts .pic .whole { object-fit: contain; padding: 20px; box-sizing: border-box; }
+.tk .acts p { line-height: 1.45; }
+
+.tk .skills { left: 170px; top: 206px; width: 1660px; display: grid; grid-template-columns: 420px 1fr; }
+.tk .skills > * { padding: 21px 0; border-bottom: 1.5px solid var(--line); }
+.tk .skills div { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.tk .skills span { display: flex; align-items: center; gap: 10px; font-size: 25px; }
+.tk .skills img { width: 32px; height: 32px; object-fit: contain; }
+
+.tk h1.end { top: 440px; font-size: 150px; }
+.tk p.end { left: 176px; top: 610px; font-size: 34px; }
+
+/* notes to rehearse with */
+.pm-note { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; display: none; padding: 20px 32px 24px; background: rgb(20 16 14 / .94); color: #fff; font: 400 20px/1.5 var(--body); }
+.pm-notes .pm-note { display: block; }
+.pm-note b { display: block; color: #ff8a3d; font-size: 15px; }

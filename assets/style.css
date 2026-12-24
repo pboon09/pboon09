@@ -48,13 +48,6 @@ header.top nav a {
 @media (min-width: 1121px) and (max-width: 1260px) { header.top nav a { padding: 8px 6px; font-size: 15px; } }
 header.top nav a:hover { color: var(--logo); text-decoration: none; }
 header.top nav a.active { color: var(--logo); }
-.present-btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 24px; border: 0; cursor: pointer;
-  background: var(--logo); color: #fff; font: 700 16px var(--body);
-  border-radius: 8px; transition: background .15s;
-}
-.present-btn svg { width: 15px; height: 15px; }
-.present-btn:hover { background: var(--link); }
 .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; color: var(--text); padding: 10px; }
 .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; height: 2px; width: 24px; background: currentColor; position: relative; transition: transform .25s, background .25s; }
 .menu-btn span::before, .menu-btn span::after { content: ""; position: absolute; left: 0; }
@@ -614,12 +607,12 @@ figcaption { font-weight: 500; line-height: 1.4; color: var(--text); margin-top:
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 1120px) {
-  .menu-btn { display: block; order: 2; }
-  .present-btn { margin-left: auto; }
+  .menu-btn { display: block; order: 2; margin-left: auto; }
   header.top nav { position: absolute; top: var(--nav-h); left: 0; right: 0; margin: 0; flex-direction: column; gap: 0; padding: 4px var(--pad) 16px; background: var(--bg); border-bottom: 1px solid var(--line); transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; }
   header.top.open nav { transform: none; opacity: 1; visibility: visible; }
   header.top nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
 }
+
 @media (max-width: 860px) {
   .edu { grid-template-columns: 90px minmax(0, 1fr); }
   .edu-logo { width: 90px; height: 90px; }
@@ -651,7 +644,7 @@ figcaption { font-weight: 500; line-height: 1.4; color: var(--text); margin-top:
   body { font-size: 16px; line-height: 1.65; }
   .hero h1 { font-size: 10.9vw; }
   .hero .lead { font-size: 21px; }
-  .role, .btns a, .present-btn, .back, .toc ol a, .tabs button, .status, .ic.ieee, .ic.cert,
+  .role, .btns a, .back, .toc ol a, .tabs button, .status, .ic.ieee, .ic.cert,
   .authors, .edu .years, .proj .affil, .proj .date, .proj p, .tl .when, .d-affil, .d-date, footer { font-size: 14px; }
   .sec-head h2, .d-sec > h2 { font-size: 21px; }
   .edu h3, .pub h3, .proj h3, .d-sec .proj h3, .tl h3, .d-sec > h3, .step h3, .edu .extra { font-size: 19px; }

@@ -126,23 +126,27 @@ const flip = document.querySelector('.photo-flip');
 if (flip) flip.addEventListener('click', () => flip.setAttribute('aria-pressed', flip.getAttribute('aria-pressed') !== 'true'));
 
 const assets = new URL('.', document.currentScript.src).href;
-const pbtn = document.createElement('button');
-pbtn.type = 'button';
-pbtn.className = 'present-btn';
-pbtn.title = 'Presentation mode';
-pbtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="m10.5 7.5 4 2.5-4 2.5z" fill="currentColor"/></svg>Present';
-// The Present button is switched off for now; remove the two slashes on the next line to bring it back.
-// if (document.getElementById('about')) header.querySelector('.wrap').append(pbtn);
 let pmLoad = null;
-pbtn.addEventListener('click', () => {
+const present = () => {
   pmLoad = pmLoad || Promise.all(['link', 'script'].map((tag) => new Promise((ok, fail) => {
     const n = document.createElement(tag);
-    if (tag === 'link') { n.rel = 'stylesheet'; n.href = assets + 'present.css?v=r7'; } else n.src = assets + 'present.js?v=r7';
+    if (tag === 'link') { n.rel = 'stylesheet'; n.href = assets + 'present.css?v=r85'; } else n.src = assets + 'present.js?v=r33';
     n.onload = ok; n.onerror = fail;
     document.head.append(n);
   })));
   pmLoad.then(() => window.pmStart());
-});
+};
+// opened from the home page on a computer: Shift + P, or a double click on the first sign of the footer
+if (document.getElementById('about') && matchMedia('(min-width: 761px) and (pointer: fine)').matches) {
+  const foot = document.querySelector('footer');
+  const spot = document.createElement('span');
+  spot.textContent = foot.textContent.trim()[0];
+  foot.replaceChildren(spot, foot.textContent.trim().slice(1));
+  spot.addEventListener('dblclick', present);
+  addEventListener('keydown', (e) => {
+    if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && e.code === 'KeyP' && !document.querySelector('.pm, .pm-lock, .pm-ask') && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) present();
+  });
+}
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const noHover = matchMedia('(hover: none)').matches;
